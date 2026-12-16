@@ -1,0 +1,32 @@
+# Monitoramento Escolar – SEMED Viseu (aplicativo)
+
+Endereço: https://semedviseu-ai.github.io/monitoramento/
+
+Este repositório guarda só o **programa** do Monitoramento: a tela, os cálculos e a impressão.
+Os dados das escolas ficam na **central** (Apps Script e planilha do Google) e no aparelho de quem fez login. Nada de dados nem de senhas fica aqui.
+
+## Instalar como aplicativo
+- **Computador (Chrome ou Edge):** abra o endereço e clique em **📲 Instalar** (no alto, ou na tela de login). Também dá pelo ícone de instalar na barra de endereço. O sistema ganha um ícone na Área de Trabalho e abre na própria janela.
+- **Android:** Chrome → **Instalar app** (ou **Adicionar à tela inicial**).
+- **iPhone/iPad:** Safari → Compartilhar → **Adicionar à Tela de Início**.
+
+A primeira entrada em cada aparelho precisa de internet. Depois disso, abre e funciona sem internet.
+
+## Publicar uma versão nova
+1. No `index.html`, mude `var VERSAO='2.19 (dez/2026)'` para o número novo.
+2. No `sw.js`, mude `const VERSAO = 'monitoramento-v2.19'` para o **mesmo** número.
+3. Suba os dois arquivos aqui.
+
+Quem estiver com o sistema aberto ou abrir em seguida recebe a faixa **"Versão nova – Atualizar agora"**. Ninguém precisa baixar nem trocar arquivo.
+
+A **versão mínima** publicada na central continua valendo: uma versão abaixo dela não sincroniza e mostra **"Atualização obrigatória"** com o botão de atualizar.
+
+## Quem usava o arquivo HTML (versão 2.18 ou anterior)
+O aplicativo guarda os dados num lugar diferente do arquivo antigo. Antes de trocar:
+1. No **arquivo antigo**, sincronize até não haver nada pendente (☁ sem alterações).
+2. Abra o aplicativo pelo endereço e entre com o mesmo usuário e senha, com internet. As escolas descem da central.
+
+Se a escola estiver sem internet e com lançamentos pendentes: no arquivo antigo, gere o **backup** (aba Sincronizar) e importe no aplicativo.
+
+## Versões
+- 2.19: aplicativo instalável (PWA), funciona sem internet e atualiza sozinho pelo endereço; botão Instalar; a faixa de versão nova da central vira "Atualizar agora".
