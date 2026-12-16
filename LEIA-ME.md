@@ -30,3 +30,4 @@ Se a escola estiver sem internet e com lançamentos pendentes: no arquivo antigo
 
 ## Versões
 - 2.19: aplicativo instalável (PWA), funciona sem internet e atualiza sozinho pelo endereço; botão Instalar; a faixa de versão nova da central vira "Atualizar agora".
+- 2.20: o seletor de ano mostra também um ano seguinte que já tenha turmas (ex.: as turmas de teste dos diários em 2027), em vez de voltar sempre para o ano em andamento.
