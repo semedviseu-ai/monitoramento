@@ -13,8 +13,8 @@ Os dados das escolas ficam na **central** (Apps Script e planilha do Google) e n
 A primeira entrada em cada aparelho precisa de internet. Depois disso, abre e funciona sem internet.
 
 ## Publicar uma versão nova
-1. No `index.html`, mude `var VERSAO='2.21 (dez/2026)'` para o número novo.
-2. No `sw.js`, mude `const VERSAO = 'monitoramento-v2.21'` para o **mesmo** número.
+1. No `index.html`, mude `var VERSAO='2.22 (dez/2026)'` para o número novo.
+2. No `sw.js`, mude `const VERSAO = 'monitoramento-v2.22'` para o **mesmo** número.
 3. Suba os dois arquivos aqui.
 
 Quem estiver com o sistema aberto ou abrir em seguida recebe a faixa **"Versão nova – Atualizar agora"**. Ninguém precisa baixar nem trocar arquivo.
@@ -32,3 +32,4 @@ Se a escola estiver sem internet e com lançamentos pendentes: no arquivo antigo
 - 2.19: aplicativo instalável (PWA), funciona sem internet e atualiza sozinho pelo endereço; botão Instalar; a faixa de versão nova da central vira "Atualizar agora".
 - 2.20: o seletor de ano mostra também um ano seguinte que já tenha turmas (ex.: as turmas de teste dos diários em 2027), em vez de voltar sempre para o ano em andamento.
 - 2.21: aba **Matrícula** (escola e administrador): turmas do ano letivo seguinte, ficha de matrícula completa e impressão da ficha; vários usuários da mesma escola ao mesmo tempo (cada um registra o seu nome no aparelho); dados pessoais da ficha vão para a aba FICHAS da central, que técnicos e polos não recebem. Turma nova criada vendo outro ano fica nesse ano, e o nome de turma só não pode repetir dentro do mesmo ano.
+- 2.22: aba Matrícula ganha **📥 Importar arquivo da Matrícula**: lê o Backup (.json) do HTML antigo "Matrícula Inicial & Estatística Inicial", pega só a escola certa, monta as turmas (inclusive multisseriadas) no ano escolhido e completa só o que estiver vazio no sistema; botão **Desfazer importação**. Corrigido: desfazer outras importações não apaga mais as fichas.
