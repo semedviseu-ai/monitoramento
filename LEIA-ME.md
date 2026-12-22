@@ -13,7 +13,7 @@ Os dados das escolas ficam na **central** (Apps Script e planilha do Google) e n
 A primeira entrada em cada aparelho precisa de internet. Depois disso, abre e funciona sem internet.
 
 ## Publicar uma versão nova
-1. No `index.html`, mude `var VERSAO='2.25 (dez/2026)'` para o número novo.
+1. No `index.html`, mude `var VERSAO='2.26 (dez/2026)'` para o número novo.
 2. No `sw.js`, mude `const VERSAO = 'monitoramento-v2.22'` para o **mesmo** número.
 3. Suba os dois arquivos aqui.
 
@@ -61,3 +61,8 @@ Se a escola estiver sem internet e com lançamentos pendentes: no arquivo antigo
 - Dá para escolher **vários arquivos de uma vez**. Planilha sem a coluna ESCOLA entra na escola aberta.
 - Um arquivo de uma sala só (mesma turma e turno) com estudantes de anos diferentes vira **turma multisseriada**.
 - Antes de gravar aparece o resumo (turmas e estudantes novos, avisos de nascimento ou sexo faltando). O que já estava no sistema não é apagado, só completa campos vazios, e dá para **desfazer**.
+
+
+## Novidades da 2.26 — menos carga na central
+- Com a aba Matrícula aberta, o app busca o que os colegas fizeram a cada **2 minutos** (antes, 45 s).
+- Junto com a central v2.28, a sincronização sem nada para enviar fica quase instantânea e não consome a cota diária da conta.
