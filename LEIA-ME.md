@@ -13,7 +13,7 @@ Os dados das escolas ficam na **central** (Apps Script e planilha do Google) e n
 A primeira entrada em cada aparelho precisa de internet. Depois disso, abre e funciona sem internet.
 
 ## Publicar uma versão nova
-1. No `index.html`, mude `var VERSAO='2.23 (dez/2026)'` para o número novo.
+1. No `index.html`, mude `var VERSAO='2.24 (dez/2026)'` para o número novo.
 2. No `sw.js`, mude `const VERSAO = 'monitoramento-v2.22'` para o **mesmo** número.
 3. Suba os dois arquivos aqui.
 
@@ -42,3 +42,13 @@ Se a escola estiver sem internet e com lançamentos pendentes: no arquivo antigo
 - Para imprimir: botão **Imprimir / Salvar PDF** dentro da janela; na impressão, desmarque "Cabeçalhos e rodapés".
 - O que for digitado na estatística fica salvo **neste aparelho** (vai junto no backup), ainda não vai para a central.
 - Não muda nada no Apps Script.
+
+
+## Novidades da 2.24 — Códigos dos diários das turmas (todas as etapas)
+- Na aba **Matrícula**, o botão **🔑 Códigos dos diários** envia as turmas para a central e cria sozinho os códigos que faltam, de todas as etapas:
+  Educação Infantil e Ciclo (1 por turma), 4º e 5º e EJA 1ª/2ª (Regente e Ed. Física), 6º ao 9º e EJA 3ª/4ª (1 por componente).
+  Multisseriada de 1º ao 5º recebe os do Ciclo e os do 4º e 5º.
+- Para cada código: **Copiar link**, **WhatsApp** (mensagem pronta) e **Trocar** (o código antigo para de funcionar; o que o professor lançou continua na turma).
+- **Imprimir lista**: folha com turma, diário, componente, código e assinatura de quem recebeu.
+- Turma renomeada na Matrícula: o nome acompanha nos diários ao abrir os códigos de novo.
+- Precisa do arquivo **CodigosTurmas.gs** na central (pasta APPS SCRIPT deste pacote).
