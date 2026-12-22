@@ -13,7 +13,7 @@ Os dados das escolas ficam na **central** (Apps Script e planilha do Google) e n
 A primeira entrada em cada aparelho precisa de internet. Depois disso, abre e funciona sem internet.
 
 ## Publicar uma versão nova
-1. No `index.html`, mude `var VERSAO='2.30 (dez/2026)'` para o número novo.
+1. No `index.html`, mude `var VERSAO='2.31 (dez/2026)'` para o número novo.
 2. No `sw.js`, mude `const VERSAO = 'monitoramento-v2.22'` para o **mesmo** número.
 3. Suba os dois arquivos aqui.
 
@@ -83,3 +83,6 @@ Se a escola estiver sem internet e com lançamentos pendentes: no arquivo antigo
 - A mesma turma escrita com o nome da escola de formas diferentes (ex.: "E.M.E.F REUNIDA JOSE PARENTE" e "E. M. E. F. REUNIDA JOSÉ PARENTE") não se divide mais em duas linhas na revisão.
 - Reconhece "PREII", "CRECHEIII", "CBP3". Lista que diz só "CRECHE" recebe o nível sugerido pela idade das crianças (aviso "sugerido pela idade: confira").
 - Estudante que aparece em mais de uma turma do arquivo: a revisão mostra o nome e pergunta em qual turma ele fica.
+
+## Novidades da 2.31
+- O seletor de ano letivo no alto (ao lado de "Educação Infantil, 1º ao 9º ano e EJA") aparece assim que a escola cria ou importa turmas de 2027, sem precisar recarregar o app. Escolha "2027 (próximo ano)" para ver essas turmas em Turmas e estudantes, Lançamentos etc.
