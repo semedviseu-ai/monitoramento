@@ -13,7 +13,7 @@ Os dados das escolas ficam na **central** (Apps Script e planilha do Google) e n
 A primeira entrada em cada aparelho precisa de internet. Depois disso, abre e funciona sem internet.
 
 ## Publicar uma versão nova
-1. No `index.html`, mude `var VERSAO='2.26 (dez/2026)'` para o número novo.
+1. No `index.html`, mude `var VERSAO='2.29 (dez/2026)'` para o número novo.
 2. No `sw.js`, mude `const VERSAO = 'monitoramento-v2.22'` para o **mesmo** número.
 3. Suba os dois arquivos aqui.
 
@@ -66,3 +66,15 @@ Se a escola estiver sem internet e com lançamentos pendentes: no arquivo antigo
 ## Novidades da 2.26 — menos carga na central
 - Com a aba Matrícula aberta, o app busca o que os colegas fizeram a cada **2 minutos** (antes, 45 s).
 - Junto com a central v2.28, a sincronização sem nada para enviar fica quase instantânea e não consome a cota diária da conta.
+
+
+## Novidades da 2.29 (= 2.27; o 2.28 foi a central) — importação revisada na aba Matrícula
+- Dois botões: **Backup do HTML da Matrícula (.json)** (inclusive o protegido por senha) e **Planilhas Excel / Word**.
+- Antes de gravar abre a tela **Revisar antes de importar**:
+  - **Escola:** todas as formas de escrever o nome desta escola entram juntas, com o nome oficial do sistema;
+  - **Multisseriada:** turmas do arquivo com a mesma turma e turno e anos diferentes só viram uma sala só se você marcar (planilha vem desmarcado);
+  - **Turmas:** dá para corrigir o ano/etapa e o turno de cada uma, ou desmarcar a que não quer importar. Ano não reconhecido fica em vermelho e precisa ser escolhido (antes virava 4º ano).
+- Reconhece também "CRECHE 3", "PRÉ 1", "BEBÊS", "CRECHE III (3 ANOS)".
+- Turma multisseriada ganhou o botão **✂ Desmembrar** (uma turma por ano). **Desfazer** agora também vale para a central.
+- Na lista de turmas, o aviso vermelho **ano?** mostra turma cujo nome indica outro ano/etapa (ex.: "CRECHE 3" gravada como 4º ano): corrija em **Editar turma**.
+- Turno **INTERMEDIÁRIO** disponível na turma.
