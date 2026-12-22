@@ -13,7 +13,7 @@ Os dados das escolas ficam na **central** (Apps Script e planilha do Google) e n
 A primeira entrada em cada aparelho precisa de internet. Depois disso, abre e funciona sem internet.
 
 ## Publicar uma versão nova
-1. No `index.html`, mude `var VERSAO='2.24 (dez/2026)'` para o número novo.
+1. No `index.html`, mude `var VERSAO='2.25 (dez/2026)'` para o número novo.
 2. No `sw.js`, mude `const VERSAO = 'monitoramento-v2.22'` para o **mesmo** número.
 3. Suba os dois arquivos aqui.
 
@@ -52,3 +52,12 @@ Se a escola estiver sem internet e com lançamentos pendentes: no arquivo antigo
 - **Imprimir lista**: folha com turma, diário, componente, código e assinatura de quem recebeu.
 - Turma renomeada na Matrícula: o nome acompanha nos diários ao abrir os códigos de novo.
 - Precisa do arquivo **CodigosTurmas.gs** na central (pasta APPS SCRIPT deste pacote).
+
+
+## Novidades da 2.25 — Importar Excel e Word na aba Matrícula
+- O botão **📥 Importar (Matrícula, Excel ou Word)** agora aceita, além do backup (.json) do arquivo da Matrícula:
+  - **planilha** (.xlsx, .xls, .csv) no padrão do arquivo da Matrícula: aba TURMA (ou a primeira aba), com a coluna NOME DO ESTUDANTE (ou NOME e SEXO) e as demais colunas que houver (escola, ano/etapa, turma, turno, nascimento, sexo, N/R, pai, mãe, CPF/certidão, naturalidade, UF, T.E., cor, def., endereço);
+  - **lista ou ficha do Word** (.docx), com os mesmos padrões que o arquivo da Matrícula já lia: cabeçalho com ESCOLA, LOCALIDADE, SÉRIE/ANO ou GRUPO, TURMA, TURNO (1º = manhã, 2º = tarde, 3º = noite) e PROFESSOR(A); tabela com nome, nascimento, filiação (PAI:/MÃE:), CPF/certidão etc.
+- Dá para escolher **vários arquivos de uma vez**. Planilha sem a coluna ESCOLA entra na escola aberta.
+- Um arquivo de uma sala só (mesma turma e turno) com estudantes de anos diferentes vira **turma multisseriada**.
+- Antes de gravar aparece o resumo (turmas e estudantes novos, avisos de nascimento ou sexo faltando). O que já estava no sistema não é apagado, só completa campos vazios, e dá para **desfazer**.
