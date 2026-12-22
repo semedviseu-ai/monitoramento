@@ -13,7 +13,7 @@ Os dados das escolas ficam na **central** (Apps Script e planilha do Google) e n
 A primeira entrada em cada aparelho precisa de internet. Depois disso, abre e funciona sem internet.
 
 ## Publicar uma versão nova
-1. No `index.html`, mude `var VERSAO='2.22 (dez/2026)'` para o número novo.
+1. No `index.html`, mude `var VERSAO='2.23 (dez/2026)'` para o número novo.
 2. No `sw.js`, mude `const VERSAO = 'monitoramento-v2.22'` para o **mesmo** número.
 3. Suba os dois arquivos aqui.
 
@@ -33,3 +33,12 @@ Se a escola estiver sem internet e com lançamentos pendentes: no arquivo antigo
 - 2.20: o seletor de ano mostra também um ano seguinte que já tenha turmas (ex.: as turmas de teste dos diários em 2027), em vez de voltar sempre para o ano em andamento.
 - 2.21: aba **Matrícula** (escola e administrador): turmas do ano letivo seguinte, ficha de matrícula completa e impressão da ficha; vários usuários da mesma escola ao mesmo tempo (cada um registra o seu nome no aparelho); dados pessoais da ficha vão para a aba FICHAS da central, que técnicos e polos não recebem. Turma nova criada vendo outro ano fica nesse ano, e o nome de turma só não pode repetir dentro do mesmo ano.
 - 2.22: aba Matrícula ganha **📥 Importar arquivo da Matrícula**: lê o Backup (.json) do HTML antigo "Matrícula Inicial & Estatística Inicial", pega só a escola certa, monta as turmas (inclusive multisseriadas) no ano escolhido e completa só o que estiver vazio no sistema; botão **Desfazer importação**. Corrigido: desfazer outras importações não apaga mais as fichas.
+
+
+## Novidades da 2.23 — Ficha de Matrícula e Estatística Inicial no modelo oficial
+- Na aba **Matrícula**, o botão **📊 Estatística Inicial** abre a estatística no mesmo modelo impresso hoje (logos, grade por idade e sexo, Novos/Repetentes/Desistentes, horários, alunos por turma, assinaturas). Pode ver turma por turma ou a soma da escola.
+- A grade se preenche sozinha com as turmas e alunos do ano escolhido (idade na data de corte 31/03). **Novos e Repetentes** vêm do campo N/R da ficha. Desistentes, horários e localidade são digitados direto na folha.
+- Os botões de imprimir fichas agora abrem a **Ficha de Matrícula oficial** (A4 paisagem, 20 alunos por folha), com professor(a) da turma.
+- Para imprimir: botão **Imprimir / Salvar PDF** dentro da janela; na impressão, desmarque "Cabeçalhos e rodapés".
+- O que for digitado na estatística fica salvo **neste aparelho** (vai junto no backup), ainda não vai para a central.
+- Não muda nada no Apps Script.
