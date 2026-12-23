@@ -38,6 +38,7 @@ Se a escola estiver sem internet e com lançamentos pendentes: no arquivo antigo
 - 2.33: busca ativa — destino do transferido e motivo do desistente (escola); no Painel da Rede, lista da rede com filtros e onde o estudante aparece matriculado agora.
 - 2.34/2.35: aba Diagnóstico (Ciclo) dentro do Monitoramento.
 - 2.36: junta 2.33 e 2.35; contato/WhatsApp do professor na turma; direção e coordenação da escola; "Contatos das escolas" no Painel da Rede; aba "Diagnóstico" com nome geral.
+- 2.37: equipe da secretaria (cada pessoa com usuário próprio); data de corte da matrícula inicial (Censo) e quadro de Movimentação na aba Matrícula; data da saída no quadro de transferência/desistência.
 
 ## Novidades da 2.23 — Ficha de Matrícula e Estatística Inicial no modelo oficial
 - Na aba **Matrícula**, o botão **📊 Estatística Inicial** abre a estatística no mesmo modelo impresso hoje (logos, grade por idade e sexo, Novos/Repetentes/Desistentes, horários, alunos por turma, assinaturas). Pode ver turma por turma ou a soma da escola.
