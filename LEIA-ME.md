@@ -34,6 +34,10 @@ Se a escola estiver sem internet e com lançamentos pendentes: no arquivo antigo
 - 2.21: aba **Matrícula** (escola e administrador): turmas do ano letivo seguinte, ficha de matrícula completa e impressão da ficha; vários usuários da mesma escola ao mesmo tempo (cada um registra o seu nome no aparelho); dados pessoais da ficha vão para a aba FICHAS da central, que técnicos e polos não recebem. Turma nova criada vendo outro ano fica nesse ano, e o nome de turma só não pode repetir dentro do mesmo ano.
 - 2.22: aba Matrícula ganha **📥 Importar arquivo da Matrícula**: lê o Backup (.json) do HTML antigo "Matrícula Inicial & Estatística Inicial", pega só a escola certa, monta as turmas (inclusive multisseriadas) no ano escolhido e completa só o que estiver vazio no sistema; botão **Desfazer importação**. Corrigido: desfazer outras importações não apaga mais as fichas.
 
+- 2.32: alerta de recuperação por semestre (aba Alertas, Início e aviso da escola), com impressão por turma e componente.
+- 2.33: busca ativa — destino do transferido e motivo do desistente (escola); no Painel da Rede, lista da rede com filtros e onde o estudante aparece matriculado agora.
+- 2.34/2.35: aba Diagnóstico (Ciclo) dentro do Monitoramento.
+- 2.36: junta 2.33 e 2.35; contato/WhatsApp do professor na turma; direção e coordenação da escola; "Contatos das escolas" no Painel da Rede; aba "Diagnóstico" com nome geral.
 
 ## Novidades da 2.23 — Ficha de Matrícula e Estatística Inicial no modelo oficial
 - Na aba **Matrícula**, o botão **📊 Estatística Inicial** abre a estatística no mesmo modelo impresso hoje (logos, grade por idade e sexo, Novos/Repetentes/Desistentes, horários, alunos por turma, assinaturas). Pode ver turma por turma ou a soma da escola.
