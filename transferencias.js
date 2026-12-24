@@ -1,4 +1,4 @@
-/* ═════════════ TRANSFERÊNCIA ENTRE ESCOLAS DA REDE (2.45) ═════════════
+/* ═════════════ TRANSFERÊNCIA ENTRE ESCOLAS DA REDE (2.46) ═════════════
    Carregado depois do index.html. Quadro "🔁 Transferências" na aba Matrícula (escola e administrador).
    • Marcar T com destino "Outra escola da rede" (escola escolhida na lista) já libera a transferência; sem internet, vai depois.
    • O destino recebe a ficha, as notas, a frequência, os pareceres e o código do estudante, e escolhe a turma.
@@ -74,7 +74,7 @@ $('#trp-ok').onclick=async function(){var b=this,m=$('#trp-m'),e=mvEscolas().fil
 
 $('#trl-ok').onclick=async function(){var b=this,x=ATUAL,a=alunoDe(x.mo);$('#trl-m').textContent='';ocupado(b,true,'Liberando…');
   try{await chama({op:'liberar',matricula:x.mo,destino:x.dc});
-    if(a&&!$('#trl-b').hidden){var i=+$('#trl-bi').value;for(var j=i;j<4;j++)a.sit[j]=j===i?'T':'';a.mv=Object.assign({},a.mv,{dt:'REDE',en:x.d,ec:x.dc,d:$('#trl-d').value||hojeISO()});toca(a);var q=fila();q.env[a.id]=x.dc;poe(QK,q);salvar()}
+    if(a&&!$('#trl-b').hidden){var i=+$('#trl-bi').value;for(var j=i;j<4;j++)a.sit[j]=j===i?'T':'';a.mv=Object.assign({},a.mv,{dt:'REDE',en:x.d,ec:x.dc,d:$('#trl-d').value||hojeISO()});datada(a);toca(a);var q=fila();q.env[a.id]=x.dc;poe(QK,q);salvar()}
     dL.close();toast('Transferência liberada para '+x.d+'.');redesenha();if(TAB==='matric')renderMatric()}catch(e){$('#trl-m').textContent=e.message}finally{ocupado(b,false)}};
 
 /* ---------- destino: receber ---------- */
@@ -113,6 +113,10 @@ function aplica(P,t,na,data){var o=P.aluno,a=existente(t),novo=!a,al=anoDe(t);
   return {a:a,novo:novo}}
 $('#trr-ok').onclick=function(){var t=turmaDe($('#trr-t').value);if(!PAC)return;if(!t){$('#trr-m').textContent='Escolha a turma.';return}var na=t.anos.length>1?+$('#trr-a').value:t.anos[0],r=aplica(PAC,t,na,$('#trr-d').value||hojeISO()),q=fila();
   q.conf.push({id:PAC.id,m:r.a.id});poe(QK,q);salvar();dR.close();MSEL=t.id;PAC=null;renderMatric();toast(r.a.nome+(r.novo?' matriculado(a) em ':' já estava em ')+(turmaDe(r.a.turma)||t).nome+'. Os dados da outra escola vieram junto.',6000);sincronizar(false)};
+
+/* a data da saída vai para o diário da turma: sem ela, o diário considerava a saída desde o começo do bimestre */
+function datada(a){var s=mvSaida(a),d=a.mv&&a.mv.d;if(!/^[TDF]$/.test(s)||!isoOk(d)||(a.sm&&a.sm.t===s&&a.sm.d===d))return false;a.sm={t:s,d:d};return true}
+$('#mv-ok').addEventListener('click',function(){var id=$('#dlg-mv').dataset.id;setTimeout(function(){var a=alunoDe(id);if(a&&datada(a)){toca(a);salvar()}},0)});
 
 /* ---------- encaixe no app ---------- */
 var rm=renderMatric;renderMatric=function(){rm.apply(this,arguments);try{quadro();atualiza()}catch(e){console.error(e)}};
