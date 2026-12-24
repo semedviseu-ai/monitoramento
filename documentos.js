@@ -1,4 +1,4 @@
-/* ═════════════ DOCUMENTOS DO ESTUDANTE (2.43) — Ciclo de Alfabetização (1º ao 3º ano) ═════════════
+/* ═════════════ DOCUMENTOS DO ESTUDANTE (2.44) — Ciclo de Alfabetização (1º ao 3º ano) ═════════════
    Carregado depois do index.html. Usa os dados que já estão no app (turmas, estudantes, fichas).
    O que se escreve aqui fica na ficha do estudante (S.fichas[id].dc) e sincroniza pela ação "fichas":
    funciona sem internet e só a escola e o administrador recebem.
@@ -158,9 +158,12 @@ sec.addEventListener('input',function(ev){if(ev.target.classList.contains('b'))m
 sec.addEventListener('keydown',function(ev){if(ev.key==='Enter'&&ev.target.classList.contains('dc')&&!ev.target.classList.contains('b')){ev.preventDefault();ev.target.blur()}});
 sec.addEventListener('focusout',function(ev){var e=ev.target;if(!e.classList||!e.classList.contains('dc'))return;var a=alunoDe(DD.al);if(a&&grava(a,e.dataset.k,e.innerText)){var k=e.dataset.k;setTimeout(function(){if(!editando())folha()},0)}else if(a&&!e.innerText.trim())e.textContent=val(ctx(a),e.dataset.k)});
 
-function imprimir(l){if(!l.length)return;var o=ident(DD.doc)[2],st=document.createElement('style');st.textContent='@page{size:A4 '+o+';margin:0}';document.body.appendChild(st);
+/* a orientação é decidida a cada impressão, pelo que está na folha: em pé só para documentos em pé; todo o resto do app é paisagem */
+var stp=document.createElement('style');document.body.appendChild(stp);
+window.addEventListener('beforeprint',function(){stp.textContent='@page{size:A4 '+(document.querySelector('#print>.fd.portrait')?'portrait':'landscape')+';margin:0}'});
+function imprimir(l){if(!l.length)return;
   $('#print').innerHTML=l.map(function(a){var x=ctx(a);return M[DD.doc](x)+(DD.doc==='historico'&&$('#dc-sin').checked?M.sintese(x):'')}).join('');$('#print').querySelectorAll('[contenteditable]').forEach(function(e){e.removeAttribute('contenteditable')});
-  var fim=function(){st.remove();window.removeEventListener('afterprint',fim)};window.addEventListener('afterprint',fim);setTimeout(function(){window.print()},200)}
+  setTimeout(function(){window.print()},200)}
 $('#dc-p1').onclick=function(){var a=alunoDe(DD.al);if(a)imprimir([a])};$('#dc-pn').onclick=function(){imprimir(lista().filter(function(a){return DD.marc[a.id]}))};
 
 /* pareceres do Diário do Ciclo: completa só o que está vazio, para a turma toda */

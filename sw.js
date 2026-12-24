@@ -1,6 +1,6 @@
 /* Service worker do Monitoramento: guarda o sistema no aparelho (funciona sem internet) e traz as versões novas.
    AO PUBLICAR UMA VERSÃO NOVA: mude o número abaixo (o mesmo da VERSAO do index.html). */
-const VERSAO = 'monitoramento-v2.43';
+const VERSAO = 'monitoramento-v2.44';
 const ARQUIVOS = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './diagnostico45.html', './documentos.js'];
 
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSAO).then(c => c.addAll(ARQUIVOS))); });
