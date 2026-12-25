@@ -16,7 +16,7 @@ function oo(n){return ehInf(n)?(/^Creche/.test(INF_NOMES[n])?'a ':'o '):o(n)}
 function proxO(n){return n===9||n===14?prox(n):oo(n===-1?1:n+1)+prox(n)}
 function em(s){return s.replace(/^o /,'no ').replace(/^a /,'na ')}
 function de(s){return s.replace(/^o /,'do ').replace(/^a /,'da ')}
-function turno(t){var s=norm(t.turno);return /MANH/.test(s)?', no turno da manhã':/TARDE/.test(s)?', no turno da tarde':/NOITE/.test(s)?', no turno da noite':/INTEGRAL/.test(s)?', em tempo integral':''}
+function turno(t){var s=norm(t.turno);return /MANH|MATUT/.test(s)?', no turno da manhã':/TARDE|VESPERT/.test(s)?', no turno da tarde':/NOITE|NOTURN/.test(s)?', no turno da noite':/INTEGRAL/.test(s)?', em tempo integral':''}
 function pessoa(x){var a=x.a,f=x.f,s='**'+a.nome+'**',s0=s,p=[f.mae,f.pai].filter(Boolean),cpf=K.val(x,'cpf');
   if(isoOk(a.nasc))s+=', '+g(x,'nascida','nascido')+' em '+fmtNasc(a.nasc);if(cpf)s+=', CPF nº '+cpf;if(p.length)s+=', '+g(x,'filha','filho')+' de '+p.join(' e de ');return s===s0?s+' ':s+', '}
 function escola(){return '**'+(ESC.nome||'')+'**'}

@@ -107,7 +107,8 @@ function aplica(P,t,na,data){var o=P.aluno,a=existente(t),novo=!a,al=anoDe(t);
     NK.forEach(function(k){for(var c=0;c<NC;c++)if(a.n[k][c]==null&&o.n[k][c]!=null)a.n[k][c]=o.n[k][c]})}
   if(al===ANO_LETIVO&&depoisDoCorte(al,data))a.ent={t:'TR',d:data,o:P.origem,m:'VISEU/PA'};else if(a.ent&&a.ent.t==='TR'&&!a.ent.o)a.ent={t:'MI'};
   if(!a.h26)a.h26='Transferência recebida de '+P.origem+' em '+dataBR(data);a.trd=P.id;toca(a);
-  var f=fichaDe(a.id,true),g=P.ficha||{},mesmo=al===P.turma.al;Object.keys(g).forEach(function(k){if(['id','upd','por','dc','dm'].indexOf(k)>=0||(k==='nr'&&!mesmo))return;if(f[k]==null||f[k]==='')f[k]=g[k]});if(!f.dm)f.dm=data;
+  var f=fichaDe(a.id,true),g=P.ficha||{},mesmo=al===P.turma.al;Object.keys(g).forEach(function(k){if(['id','upd','por','dc','dm'].indexOf(k)>=0||(k==='nr'&&!mesmo))return;if(k==='bf'){var o=g.bf||{},n=f.bf=f.bf||{};['resp','tel','pbf'].forEach(function(q){if(o[q]&&!n[q])n[q]=o[q]});return} /* contato da família vai; o registro das conversas fica na escola de origem */
+    if(f[k]==null||f[k]==='')f[k]=g[k]});if(!f.dm)f.dm=data;
   f.dc=f.dc||{};Object.keys(g.dc||{}).forEach(function(k){if((mesmo?DC_FORA:DC_ANO).test(k)&&!/^s[ic][1-3]$/.test(k))return;if(!f.dc[k])f.dc[k]=g.dc[k]});tocaF(f);
   if(P.codigo){try{var ck='semed_cad_'+ESC.codigo,C=JSON.parse(localStorage.getItem(ck)||'null')||{codigos:{},resultados:{}};C.codigos[a.id]=P.codigo;localStorage.setItem(ck,JSON.stringify(C))}catch(e){}}
   return {a:a,novo:novo}}
