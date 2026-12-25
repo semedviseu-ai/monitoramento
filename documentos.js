@@ -1,4 +1,4 @@
-/* ═════════════ DOCUMENTOS DO ESTUDANTE (2.44) — Ciclo de Alfabetização (1º ao 3º ano) ═════════════
+/* ═════════════ DOCUMENTOS DO ESTUDANTE (2.47) — Ciclo de Alfabetização (1º ao 3º ano); declarações e ata: declaracoes.js ═════════════
    Carregado depois do index.html. Usa os dados que já estão no app (turmas, estudantes, fichas).
    O que se escreve aqui fica na ficha do estudante (S.fichas[id].dc) e sincroniza pela ação "fichas":
    funciona sem internet e só a escola e o administrador recebem.
@@ -8,6 +8,8 @@
 var BI=['1º BIM','2º BIM','3º BIM','4º BIM'],ROM=['I','II','III','IV'],CAD_K='semed_cad_',DD={turma:'',al:'',doc:'boletim',marc:{}};
 var MESES=['','JAN','FEV','MAR','ABR','MAI','JUN','JUL','AGO','SET','OUT','NOV','DEZ'];
 var DOCS=[['boletim','Boletim escolar','landscape'],['acomp','Ficha de acompanhamento (parecer)','landscape'],['edfis','Ficha de acompanhamento – Educação Física','landscape'],['sintese','Registro de síntese','portrait'],['historico','Histórico escolar','portrait'],['ident','Ficha de identificação','portrait']];
+/* 4º item: '' = só o Ciclo; 'est' = estudante de qualquer etapa; 'turma' = um por turma; 'avulso' = sem estudante */
+var AUTO={},AVISO={},MUDOU=[];
 var ident=function(d){return DOCS.filter(function(x){return x[0]===d})[0]};
 
 /* ---------- dados ---------- */
@@ -18,6 +20,7 @@ function ctx(a){var t=turmaDe(a.turma)||{anos:[]},C=cad(),cod=C.codigos[a.id]||'
   return {a:a,t:t,f:S.fichas[a.id]||{},n:anoNum(a),ano:anoDe(t),cod:cod,ant:(C.resultados[cod]||[]).filter(function(r){return r.m!==a.id}).sort(function(x,y){return x.al-y.al}),num:al.indexOf(a)+1,c:calc(a),
     tf:S.fichas['tdoc_'+t.id]||{},ef:S.fichas['edoc_'+ESC.codigo]||{},de:de}}
 /* resultado do ano de estudo n: o ano aberto agora ou, se já passou, o último ano letivo em que ele cursou n */
+function avulso(){return {a:{id:'_avulso',nome:'',p:[],f:[],sit:[],ne:[]},t:{id:'',nome:'',anos:[]},f:{},n:null,ano:anoVer(),cod:'',ant:[],num:0,c:{},tf:{},ef:S.fichas['edoc_'+ESC.codigo]||{},de:(function(){try{return (dadosEscLocal()||{}).dados||{}}catch(e){return {}}})()}}
 function doAno(x,n){if(x.n===n)return {al:x.ano,e:ESC.nome,t:x.t.nome,tn:x.t.turno,f:x.c.fg,s:x.c.situ,md:null,atual:true};var l=x.ant.filter(function(r){return r.n===n&&!/TRANSFER|DESIST|FALEC/.test(r.s)});return l[l.length-1]||null}
 function finalizado(s){return /^(APROVADO|REPROVADO|CONCLU)/.test(s||'')}
 function pct(v){return v==null||v===''?'':f1(+v)}
@@ -25,7 +28,8 @@ function nivel(x,i){return x.a.ne&&x.a.ne[i]?sigla(x.a.ne[i]):''}
 
 /* valores automáticos */
 var CH={LP:'LÍNGUA PORTUGUESA',AR:'ARTES',EF:'EDUCAÇÃO FÍSICA',LI:'LÍNGUA INGLESA',HI:'HISTÓRIA',GE:'GEOGRAFIA',CN:'CIÊNCIAS',MT:'MATEMÁTICA',ER:'ENSINO RELIGIOSO',AM:'ESTUDOS AMAZÔNICOS',EA:'EDUCAÇÃO AMBIENTAL'};
-function auto(x,k){var a=x.a,f=x.f,t=x.t,m,r;
+function tipo(d){return (ident(d||DD.doc)||[])[3]||''}
+function auto(x,k){var a=x.a,f=x.f,t=x.t,m,r;if(AUTO[k])return AUTO[k](x);
   switch(k){case 'escola':case 'e_nome':return ESC.nome||'';case 'nome':return a.nome;case 'nasc':return fmtNasc(a.nasc);case 'pai':return f.pai||'';case 'mae':return f.mae||'';case 'end':return f.end||'';case 'cor':return f.cor||'';
     case 'natur':return f.natur||'';case 'turma':return t.nome||'';case 'turno':return t.turno||'';case 'num':return x.num?String(x.num):'';case 'anoe':return x.n?x.n+'º ANO':'';case 'al':return String(x.ano);
     case 'idade':return String(idadeCorte(a.nasc,x.ano));case 'idu':return x.cod;case 'cidade':return 'VISEU';case 'uf':return 'PA';case 'cpf':m=String(f.doc||'').replace(/\D/g,'');return m.length===11?m.replace(/(...)(...)(...)(..)/,'$1.$2.$3-$4'):'';
@@ -46,15 +50,18 @@ function obsCiclo(x){var c=[1,2,3].filter(function(n){return modoCi(x,n)==='P'&&
   var aqui=c.filter(function(n){var r=doAno(x,n);return r&&norm(r.e)===norm(ESC.nome)}),fem=x.a.sexo==='F',mas=x.a.sexo==='M',g=function(f,m){return fem?f:mas?m:m+'('+f.slice(-1)+')'};if(!aqui.length)return '';
   return (fem?'A':mas?'O':'O(A)')+' estudante cursou neste estabelecimento de ensino o '+aqui.map(function(n){return n+'º'}).join(', ').replace(/, ([^,]*)$/,' e $1')+' ano do Ensino Fundamental e está '+g('apta','apto')+' a cursar o '+(u+1)+'º ano.'}
 /* e_… vale para a escola, t_… para a turma, o resto para o estudante */
-function guarda(x,k){return k.slice(0,2)==='e_'?x.ef:k.slice(0,2)==='t_'?x.tf:x.f}
+/* v_… não é guardado: declaração vale para o dia em que é emitida */
+function solto(a){var k=DD.doc+'|'+a.id;DD.av=DD.av||{};return DD.av[k]=DD.av[k]||{dc:{}}}
+function guarda(x,k){return k.slice(0,2)==='v_'?solto(x.a):k.slice(0,2)==='e_'?x.ef:k.slice(0,2)==='t_'?x.tf:x.f}
 function val(x,k){var d=guarda(x,k).dc;return d&&d[k]!=null&&d[k]!==''?d[k]:auto(x,k)}
-function grava(a,k,v){var x=ctx(a),id=k.slice(0,2)==='e_'?'edoc_'+ESC.codigo:k.slice(0,2)==='t_'?'tdoc_'+x.t.id:a.id;v=String(v||'').replace(/\u00a0/g,' ').replace(/\s+$/,'').slice(0,3000);
+function grava(a,k,v){if(k.slice(0,2)==='v_'){var o=solto(a).dc,n=String(v||'').replace(/\u00a0/g,' ').trim(),y=a.id==='_avulso'?avulso():ctx(a);if((o[k]||'')===n)return false;if(!n||n===String(auto(y,k)).replace(/\*\*/g,'').trim())delete o[k];else o[k]=n;return true}
+  var x=a.id==='_avulso'?avulso():ctx(a),id=k.slice(0,2)==='e_'?'edoc_'+ESC.codigo:k.slice(0,2)==='t_'?'tdoc_'+x.t.id:a.id;v=String(v||'').replace(/\u00a0/g,' ').replace(/\s+$/,'').slice(0,3000);
   var f=fichaDe(id,true);f.dc=f.dc||{};if((f.dc[k]||'')===v)return false;if(v===''||v===auto(x,k))delete f.dc[k];else f.dc[k]=v;tocaF(f);salvar();return true}
 /* campo de uma linha (F) e bloco de texto com pautas (B) */
 function F(x,k,w,cl){return '<span class="dc f '+(cl||'')+'" contenteditable="plaintext-only" spellcheck="false" data-k="'+k+'"'+(w?' style="'+(/^\d/.test(w)?'width:'+w:w)+'"':'')+'>'+esc(val(x,k))+'</span>'}
 function B(x,k,n,h,cl){return '<div class="dc b '+(cl||'')+'" contenteditable="plaintext-only" data-k="'+k+'" style="height:'+(n*h).toFixed(2)+'mm;line-height:'+h+'mm;background-size:100% '+h+'mm">'+esc(val(x,k))+'</div>'}
 function Q(on){return '<i class="q">'+(on?'X':'')+'</i>'}
-function brasao(h){return '<img class="br" src="'+CF_LOGO_BRASAO+'" style="height:'+h+'mm">'}
+function brasao(h){return '<img class="br" src="'+DOC_BRASAO+'" style="height:'+h+'mm">'}
 function pg(o,cl,h){return '<div class="fd '+o+' '+cl+'">'+h+'</div>'}
 
 /* ---------- modelos ---------- */
@@ -65,7 +72,7 @@ M.boletim=function(x){var a=x.a,au=x.t.aulas||{},T={g:0,f:0,p:0,pv:0},l='';
   l+='<tr><td>TOTAL</td><td>'+(T.pv||'')+'</td><td>'+(T.g||'')+'</td><td>'+(T.p+T.f?T.f:'')+'</td><td>'+(T.p||'')+'</td><td>'+pct(x.c.fg)+'</td></tr>';
   return pg('landscape','bol','<div class="mold"><h2>AVALIAÇÃO DO PROCESSO ENSINO APRENDIZAGEM<br>DO ENSINO FUNDAMENTAL</h2><p><b>ORIENTAÇÕES</b>:</p>'+
     '<p>1 – O educando não ficará retido no 1º, 2º e 3º ano conforme Resolução nº 001/2010 – Conselho Estadual de Educação – CEE/PA.</p><p>2 – A ficha de acompanhamento, de avaliação do rendimento escolar do educando, servirá para o parecer descritivo anual do boletim escolar norteando a continuidade dos conteúdos curriculares, no ano posterior.</p><p>3 – O Registro de Síntese, é um instrumento oficial no qual será registrado uma síntese sobre o desenvolvimento e aprendizagem de cada educando.</p><p>4 – A freqüência anual mínima do estudante (a) é de 75%.</p><p>5 – O boletim escolar, deverá ser entregue aos pais ou responsáveis no final do ano letivo.</p></div>'+
-    '<div class="mold capa"><img class="wm" src="'+CF_LOGO_BRASAO+'">'+brasao(15)+'<b>PREFEITURA MUNICIPAL DE VISEU<br>Secretaria Municipal de Educação-Semed<br>Departamento de Ensino da Educação Básica</b><h1>Boletim Escolar</h1><small><b>Ensino Fundamental</b></small><h3>1º ao 3º Ano<br>Ciclo de Alfabetização</h3>'+
+    '<div class="mold capa"><img class="wm" src="'+DOC_BRASAO+'">'+brasao(15)+'<b>PREFEITURA MUNICIPAL DE VISEU<br>Secretaria Municipal de Educação-Semed<br>Departamento de Ensino da Educação Básica</b><h1>Boletim Escolar</h1><small><b>Ensino Fundamental</b></small><h3>1º ao 3º Ano<br>Ciclo de Alfabetização</h3>'+
     F(x,'escola','92mm','cp')+'<b>ESCOLA</b>'+F(x,'nome','92mm','cp')+'<b>ESTUDANTE(A)</b>'+F(x,'anoe','36mm','cp')+'<b>Ano Escolar</b>'+F(x,'al','40mm','cp')+'<b>Ano Letivo</b><p class="cit">“Educar é crescer. E crescer é viver. Educação é, assim, vida no sentido mais autêntico da palavra.”<span>Anísio Teixeira</span></p><h3>Viseu-PA</h3></div>')+
   pg('landscape','bol2','<div class="mold"><h2>AVALIAÇÃO DO RENDIMENTO ESCOLAR</h2><table class="r"><tr><td class="fil"><div>Filiação: Pai: '+F(x,'pai','112mm')+'</div><div style="padding-left:16mm">Mãe: '+F(x,'mae','112mm')+'</div></td><td class="as" rowspan="2"><div>Ass. Pai, Mãe e Responsável</div><div>Diretor Escolar (a)</div><div>Coordenador Pedagógico (a)</div><div>Secretário Escolar (a)</div></td></tr>'+
     '<tr><td style="padding:0"><table class="i"><tr><th class="dg"><span>INFORMAÇÕES</span><em>BIMESTRE</em></th><th>AULAS PREV.<br>NO BIM.</th><th>AULAS DADAS<br>NO BIM.</th><th>Nº DE FALTAS<br>NO BIM.</th><th>Nº DE PRESENÇA<br>NO BIM.</th><th>TOTAL<br>FREQ. %</th></tr>'+l+'</table></td></tr>'+
@@ -90,7 +97,7 @@ M.sintese=function(x){var s=x.a.sexo,tn=function(n){var r=doAno(x,n),v=r?norm(r.
 M.historico=function(x){var N=[1,2,3,4,5,6,7,8,9],C=['LP','AR','EF','LI','HI','GE','CN','MT','ER','AM','EA'],P={},cel=function(k,i){return N.map(function(n){if(P[n]&&i!=null)return i?'':'<td rowspan="11" class="pg">'+F(x,'hp_'+n,'border:0')+'</td>';return '<td>'+F(x,k+n,'display:block;border:0;text-align:center')+'</td>'}).join('')};
   [1,2,3].forEach(function(n){if(modoCi(x,n)==='P')P[n]=1});
   var dep=[6,7,8,9].map(function(n){return [0,1,2].map(function(i){return '<tr>'+(i?'':'<th rowspan="3">'+n+'º Ano</th>')+'<td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>'}).join('')}).join('');
-  return pg('portrait','his','<img class="wm" src="'+CF_LOGO_BRASAO+'"><div class="top">'+brasao(12)+'<br><b>PREFEITURA MUNICIPAL DE VISEU<br>Secretaria Municipal de Educação de Viseu<br>Departamento de Ensino da Educação Básica</b></div><h2>HISTÓRICO ESCOLAR DO ENSINO FUNDAMENTAL</h2><div class="dd">'+
+  return pg('portrait','his','<img class="wm" src="'+DOC_BRASAO+'"><div class="top">'+brasao(12)+'<br><b>PREFEITURA MUNICIPAL DE VISEU<br>Secretaria Municipal de Educação de Viseu<br>Departamento de Ensino da Educação Básica</b></div><h2>HISTÓRICO ESCOLAR DO ENSINO FUNDAMENTAL</h2><div class="dd">'+
     '<div class="ln">ESCOLA: '+F(x,'escola','flex:1')+'</div><div class="ln">CIDADE: '+F(x,'cidade','flex:1')+' UF: '+F(x,'uf','20mm')+'</div><div class="ln">ATO DE AUTORIZAÇÃO OU RECONHECIMENTO DO CURSO: '+F(x,'e_ato','flex:1')+'</div><div class="ln">NOME DO ESTUDANTE: '+F(x,'nome','flex:1')+'</div><div class="ln">PAI: '+F(x,'pai','flex:1')+'</div><div class="ln">MÃE: '+F(x,'mae','flex:1')+'</div><div class="ln">DATA DE NASCIMENTO: '+F(x,'nasc','30mm')+' CIDADE: '+F(x,'natur','flex:1')+'</div></div>'+
     '<table class="g"><tr class="z"><th colspan="2" rowspan="2">COMPONENTES CURRICULARES</th><th colspan="9">ANO DE ESTUDO</th></tr><tr class="z">'+N.map(function(n){return '<th class="n">'+n+'º</th>'}).join('')+'</tr>'+
     C.map(function(c,i){return '<tr'+(i>8?' class="z"':'')+'>'+(i===0?'<th rowspan="9" class="vt"><span>BASE NACIONAL<br>COMUM<br>CURRICULAR</span></th>':i===9?'<th rowspan="2">PARTE<br>DIVERSIFICADA</th>':'')+'<th class="l">'+CH[c]+'</th>'+cel('hc_'+c+'_',i)+'</tr>'}).join('')+
@@ -135,36 +142,45 @@ document.head.appendChild(css);
 
 var tb=document.createElement('button');tb.className='tab';tb.dataset.tab='docs';tb.id='tab-docs';tb.hidden=true;tb.textContent='📄 Documentos';$('#tab-matric').after(tb);
 var sec=document.createElement('section');sec.className='panel';sec.id='p-docs';
-sec.innerHTML='<div class="cols"><div class="card"><h2 style="margin:0">📄 Documentos do Ciclo</h2><label>Documento</label><select id="dc-doc">'+DOCS.map(function(d){return '<option value="'+d[0]+'">'+d[1]+'</option>'}).join('')+'</select><label>Turma</label><select id="dc-tur"></select><div class="bar" style="margin-top:10px"><label style="margin:0"><input type="checkbox" id="dc-todos" style="width:auto;min-width:0"> Marcar todos</label><span class="sp"></span><span class="note" id="dc-n" style="margin:0"></span></div><div id="dc-list"></div></div>'+
-'<div class="card"><div class="bar" style="flex-wrap:wrap;gap:6px"><b id="dc-nome"></b><span class="sp"></span><button class="btn sm" id="dc-dia">⬇ Trazer pareceres do diário</button><button class="btn sm" id="dc-p1">🖨 Imprimir este</button><button class="btn sm pri" id="dc-pn">🖨 Imprimir marcados</button></div><p class="note" id="dc-dica" style="margin:6px 0">Clique em qualquer campo da folha para escrever ou corrigir. Fica salvo na ficha do estudante. Para voltar ao valor automático, apague o que digitou.</p><div class="bar" id="dc-hop" hidden style="flex-wrap:wrap;gap:10px;margin:6px 0;font-size:13px"><label style="margin:0"><input type="checkbox" id="dc-sin" checked style="width:auto;min-width:0"> Imprimir junto o Registro de Síntese</label>'+[1,2,3].map(function(n){return '<span>'+n+'º ano: <select data-hm="'+n+'" style="width:auto;padding:3px 6px"><option value="">automático</option><option value="P">progressão</option><option value="N">notas</option></select></span>'}).join('')+'</div><div class="warnbox" id="dc-cheio" hidden>O texto marcado em vermelho passou do espaço da folha e vai sair cortado na impressão. Encurte o texto.</div><div id="dc-folha"></div></div></div>';
+sec.innerHTML='<div class="cols"><div class="card"><h2 style="margin:0">📄 Documentos</h2><label>Documento</label><select id="dc-doc"></select><div id="dc-bt"><label>Turma</label><select id="dc-tur"></select></div><div id="dc-be"><div class="bar" style="margin-top:10px"><label style="margin:0"><input type="checkbox" id="dc-todos" style="width:auto;min-width:0"> Marcar todos</label><span class="sp"></span><span class="note" id="dc-n" style="margin:0"></span></div><div id="dc-list"></div></div></div>'+
+'<div class="card"><div class="bar" style="flex-wrap:wrap;gap:6px"><b id="dc-nome"></b><span class="sp"></span><button class="btn sm" id="dc-dia">⬇ Trazer pareceres do diário</button><button class="btn sm" id="dc-p1">🖨 Imprimir este</button><button class="btn sm pri" id="dc-pn">🖨 Imprimir marcados</button></div><p class="note" id="dc-dica" style="margin:6px 0">Clique em qualquer campo da folha para escrever ou corrigir. Fica salvo na ficha do estudante. Para voltar ao valor automático, apague o que digitou.</p><div class="bar" id="dc-hop" hidden style="flex-wrap:wrap;gap:10px;margin:6px 0;font-size:13px"><label style="margin:0"><input type="checkbox" id="dc-sin" checked style="width:auto;min-width:0"> Imprimir junto o Registro de Síntese</label>'+[1,2,3].map(function(n){return '<span>'+n+'º ano: <select data-hm="'+n+'" style="width:auto;padding:3px 6px"><option value="">automático</option><option value="P">progressão</option><option value="N">notas</option></select></span>'}).join('')+'</div><div id="dc-extra"></div><div class="warnbox" id="dc-av" hidden></div><div class="warnbox" id="dc-cheio" hidden>O texto marcado em vermelho passou do espaço da folha e vai sair cortado na impressão. Encurte o texto.</div><div id="dc-folha"></div></div></div>';
 $('#p-matric').after(sec);
 
-function turmasCi(){return turmasOrd().filter(function(t){return alunosDa(t.id).some(ehEscrita)})}
-function lista(){return DD.turma?alunosDa(DD.turma).filter(ehEscrita):[]}
+function serve(a){return tipo()?true:ehEscrita(a)}
+function turmasCi(){return turmasOrd().filter(function(t){return alunosDa(t.id).some(serve)})}
+function lista(){return DD.turma?alunosDa(DD.turma).filter(serve):[]}
+function alvo(){return tipo()==='avulso'?avulso().a:alunoDe(DD.al)}
+function cx(a){return a.id==='_avulso'?avulso():ctx(a)}
+function avisos(a){return AVISO[DD.doc]&&a?AVISO[DD.doc](cx(a)):[]}
+function trava(a){return avisos(a).some(function(v){return v.trava})}
+function opcoes(){var g=[['Todas as etapas',function(d){return d[3]}],['Ciclo de Alfabetização (1º ao 3º ano)',function(d){return !d[3]}]];
+  $('#dc-doc').innerHTML=g.map(function(q){return '<optgroup label="'+q[0]+'">'+DOCS.filter(q[1]).map(function(d){return '<option value="'+d[0]+'">'+d[1]+'</option>'}).join('')+'</optgroup>'}).join('')}
 function tela(){if(!S)return;var ts=turmasCi();if(!ts.some(function(t){return t.id===DD.turma})){DD.turma=ts[0]?ts[0].id:'';DD.al='';DD.marc={}}
-  $('#dc-doc').value=DD.doc;$('#dc-tur').innerHTML=ts.map(function(t){return '<option value="'+esc(t.id)+'"'+(t.id===DD.turma?' selected':'')+'>'+esc(t.nome)+(t.turno?' · '+esc(t.turno):'')+'</option>'}).join('')||'<option value="">Nenhuma turma de 1º a 3º ano em '+anoVer()+'</option>';
+  var tp=tipo();if(!$('#dc-doc').options.length)opcoes();$('#dc-bt').hidden=tp==='avulso';$('#dc-be').hidden=tp==='turma'||tp==='avulso';$('#dc-pn').textContent=tp==='turma'?'🖨 Imprimir todas as turmas':'🖨 Imprimir marcados';$('#dc-pn').hidden=tp==='avulso';
+  $('#dc-doc').value=DD.doc;$('#dc-tur').innerHTML=ts.map(function(t){return '<option value="'+esc(t.id)+'"'+(t.id===DD.turma?' selected':'')+'>'+esc(t.nome)+(t.turno?' · '+esc(t.turno):'')+'</option>'}).join('')||'<option value="">Nenhuma turma'+(tp?'':' de 1º a 3º ano')+' em '+anoVer()+'</option>';
   var l=lista();if(!l.some(function(a){return a.id===DD.al}))DD.al=l[0]?l[0].id:'';
   $('#dc-list').innerHTML=l.map(function(a,i){var s=inativo(a);return '<div data-id="'+esc(a.id)+'"'+(a.id===DD.al?' class="on"':'')+'><input type="checkbox"'+(DD.marc[a.id]?' checked':'')+'><span>'+(i+1)+'. '+esc(a.nome)+(s?' <span class="note">('+esc(NOME_SIT[mvSaida(a)]||'')+')</span>':'')+'</span></div>'}).join('');conta();folha()}
-function conta(){var n=lista().filter(function(a){return DD.marc[a.id]}).length;$('#dc-n').textContent=n+' marcado(s)';$('#dc-pn').disabled=!n;$('#dc-todos').checked=n>0&&n===lista().length}
+function conta(){var n=lista().filter(function(a){return DD.marc[a.id]}).length;$('#dc-n').textContent=n+' marcado(s)';$('#dc-pn').disabled=tipo()!=='turma'&&!n;$('#dc-todos').checked=n>0&&n===lista().length}
 function mede(){var n=0;sec.querySelectorAll('.dc.b').forEach(function(e){var c=e.scrollHeight>e.clientHeight+2;e.classList.toggle('cheio',c);if(c)n++});$('#dc-cheio').hidden=!n}
-function folha(){var a=alunoDe(DD.al),bx=$('#dc-folha');$('#dc-nome').textContent=a?a.nome:'';$('#dc-p1').disabled=$('#dc-dia').disabled=!a;$('#dc-dia').hidden=['boletim','acomp'].indexOf(DD.doc)<0;
+function folha(){var a=alvo(),bx=$('#dc-folha'),tp=tipo(),av=avisos(a);$('#dc-nome').textContent=!a?'':tp==='turma'?(turmaDe(a.turma)||{}).nome||'':tp==='avulso'?ident(DD.doc)[1]:a.nome;
+  MUDOU.forEach(function(q){q(a)});$('#dc-av').hidden=!av.length;$('#dc-av').innerHTML=av.map(function(v){return (v.trava?'⛔ ':'⚠️ ')+esc(v.t)}).join('<br>');$('#dc-dica').textContent=tp==='est'||tp==='avulso'?'Clique no texto para corrigir. A correção vale só para esta impressão; os nomes de quem assina ficam guardados para a escola.':'Clique em qualquer campo da folha para escrever ou corrigir. Fica salvo'+(tp==='turma'?' para a turma':' na ficha do estudante')+'. Para voltar ao valor automático, apague o que digitou.';$('#dc-p1').disabled=!a||av.some(function(v){return v.trava});$('#dc-dia').disabled=!a;$('#dc-dia').hidden=['boletim','acomp'].indexOf(DD.doc)<0;
   $('#dc-hop').hidden=DD.doc!=='historico'||!a;if(a)sec.querySelectorAll('[data-hm]').forEach(function(e){e.value=((S.fichas[a.id]||{}).dc||{})['hm_'+e.dataset.hm]||''});
-  if(!a){bx.innerHTML='<p class="note">Escolha uma turma de 1º a 3º ano.</p>';return}var t=bx.scrollTop;bx.innerHTML=M[DD.doc](ctx(a));bx.scrollTop=t;mede()}
-$('#dc-doc').onchange=function(){DD.doc=this.value;$('#dc-folha').scrollTop=0;folha()};$('#dc-tur').onchange=function(){DD.turma=this.value;DD.al='';DD.marc={};tela()};
+  if(!a){bx.innerHTML='<p class="note">'+(tp?'Nenhuma turma com estudantes neste ano letivo.':'Escolha uma turma de 1º a 3º ano.')+'</p>';return}var t=bx.scrollTop;if(av.some(function(v){return v.trava})){bx.innerHTML='<p class="note" style="padding:30px;text-align:center">Este documento não pode ser emitido para este estudante. Veja o motivo no aviso acima.</p>';return}bx.innerHTML=M[DD.doc](cx(a));bx.scrollTop=t;mede()}
+$('#dc-doc').onchange=function(){DD.doc=this.value;$('#dc-folha').scrollTop=0;tela()};$('#dc-tur').onchange=function(){DD.turma=this.value;DD.al='';DD.marc={};tela()};
 $('#dc-todos').onchange=function(){var on=this.checked;lista().forEach(function(a){if(on)DD.marc[a.id]=1;else delete DD.marc[a.id]});tela()};
 $('#dc-list').onclick=function(ev){var d=ev.target.closest('[data-id]');if(!d)return;var id=d.dataset.id;if(ev.target.tagName==='INPUT'){if(ev.target.checked)DD.marc[id]=1;else delete DD.marc[id];conta();return}DD.al=id;tela()};
 sec.querySelectorAll('[data-hm]').forEach(function(e){e.onchange=function(){var a=alunoDe(DD.al);if(a){grava(a,'hm_'+e.dataset.hm,e.value);folha()}}});
 sec.addEventListener('input',function(ev){if(ev.target.classList.contains('b'))mede()});
 sec.addEventListener('keydown',function(ev){if(ev.key==='Enter'&&ev.target.classList.contains('dc')&&!ev.target.classList.contains('b')){ev.preventDefault();ev.target.blur()}});
-sec.addEventListener('focusout',function(ev){var e=ev.target;if(!e.classList||!e.classList.contains('dc'))return;var a=alunoDe(DD.al);if(a&&grava(a,e.dataset.k,e.innerText)){var k=e.dataset.k;setTimeout(function(){if(!editando())folha()},0)}else if(a&&!e.innerText.trim())e.textContent=val(ctx(a),e.dataset.k)});
+sec.addEventListener('focusout',function(ev){var e=ev.target;if(!e.classList||!e.classList.contains('dc'))return;var a=alvo();if(a&&grava(a,e.dataset.k,e.innerText)){var k=e.dataset.k;setTimeout(function(){if(!editando())folha()},0)}else if(a&&!e.innerText.trim())e.textContent=String(val(cx(a),e.dataset.k)).replace(/\*\*/g,'')});
 
 /* a orientação é decidida a cada impressão, pelo que está na folha: em pé só para documentos em pé; todo o resto do app é paisagem */
 var stp=document.createElement('style');document.body.appendChild(stp);
 window.addEventListener('beforeprint',function(){stp.textContent='@page{size:A4 '+(document.querySelector('#print>.fd.portrait')?'portrait':'landscape')+';margin:0}'});
-function imprimir(l){if(!l.length)return;
-  $('#print').innerHTML=l.map(function(a){var x=ctx(a);return M[DD.doc](x)+(DD.doc==='historico'&&$('#dc-sin').checked?M.sintese(x):'')}).join('');$('#print').querySelectorAll('[contenteditable]').forEach(function(e){e.removeAttribute('contenteditable')});
+function imprimir(l){var tv=l.filter(trava);if(tv.length){l=l.filter(function(a){return tv.indexOf(a)<0});toast(tv.length+' não impresso(s), porque a situação não permite este documento: '+tv.slice(0,3).map(function(a){return a.nome}).join(', ')+(tv.length>3?'…':''),7000)}if(!l.length)return;
+  $('#print').innerHTML=l.map(function(a){var x=cx(a);return M[DD.doc](x)+(DD.doc==='historico'&&$('#dc-sin').checked?M.sintese(x):'')}).join('');$('#print').querySelectorAll('[contenteditable]').forEach(function(e){e.removeAttribute('contenteditable')});
   setTimeout(function(){window.print()},200)}
-$('#dc-p1').onclick=function(){var a=alunoDe(DD.al);if(a)imprimir([a])};$('#dc-pn').onclick=function(){imprimir(lista().filter(function(a){return DD.marc[a.id]}))};
+$('#dc-p1').onclick=function(){var a=alvo();if(a)imprimir([a])};$('#dc-pn').onclick=function(){if(tipo()==='turma'){imprimir(turmasCi().map(function(t){return alunosDa(t.id)[0]}));return}imprimir(lista().filter(function(a){return DD.marc[a.id]}))};
 
 /* pareceres do Diário do Ciclo: completa só o que está vazio, para a turma toda */
 $('#dc-dia').onclick=async function(){if(!podeChamar()){toast('Precisa de internet para buscar no diário.');return}var b=this,tid=DD.turma;b.disabled=true;b.textContent='Buscando…';
@@ -180,9 +196,9 @@ $('#dc-dia').onclick=async function(){if(!podeChamar()){toast('Precisa de intern
 /* ---------- encaixe no app ---------- */
 function visivel(){tb.hidden=!podeFichas()||(SESS&&SESS.perfil==='censo')}
 tb.onclick=function(){if(S)salvarJa();if(!S){toast('Escolha uma escola primeiro.');escolherEscola();return}irTab('docs')};
-var ir=irTab;irTab=function(t){ir.apply(this,arguments);if(TAB==='docs'){if(!podeFichas()){ir('inicio');return}if(editando())return;tela();if(S&&DD.cad!==ESC.codigo+Math.floor(Date.now()/600000)){DD.cad=ESC.codigo+Math.floor(Date.now()/600000);cadBusca()}}};
+var ir=irTab;irTab=function(t){ir.apply(this,arguments);if(TAB==='docs'){if(!podeFichas()){ir('inicio');return}if(editando())return;tela();if(S&&DD.cad!==ESC.codigo+Math.floor(Date.now()/600000)){DD.cad=ESC.codigo+Math.floor(Date.now()/600000);cadBusca();if(podeChamar())dadosEscCarrega().then(function(){if(TAB==='docs'&&!editando())folha()})}}};
 var ini=iniciar;iniciar=function(){ini.apply(this,arguments);visivel()};
 var qf=querFichas;querFichas=function(){return qf()||(podeFichas()&&!SESS.local&&TAB==='docs')};
 visivel();
-window.DOCS_CICLO={M:M,ctx:ctx,DD:DD,grava:grava,val:val};
+window.DOCS_CICLO={DOCS:DOCS,AUTO:AUTO,AVISO:AVISO,MUDOU:MUDOU,F:F,B:B,pg:pg,pct:pct,tela:tela,folha:folha,opcoes:opcoes,finalizado:finalizado,CH:CH,M:M,ctx:ctx,DD:DD,grava:grava,val:val};
 })();
