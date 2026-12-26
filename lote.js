@@ -54,7 +54,7 @@ async function uma(q,ano,auto){var e=escolas().filter(function(x){return x.codig
     Object.keys(x.prof).forEach(function(p){var k=p.slice(0,2)==='M|'?'M|'+K+p.slice(2):K+p;if(!o.prof[k])o.prof[k]=x.prof[p]});Object.keys(x.multi).forEach(function(p){o.multi[K+p]=x.multi[p]})});
   var r=await new Promise(function(ok,er){try{mtImportar(o,{auto:auto,fim:ok})}catch(x){er(x)}});if(!r)return null;
   SY.erro='';salvarJa();await sincronizarJa(e.codigo);await emDia(e.codigo);return r}
-async function sincronizarJa(cod){for(var i=0;i<240&&(SY.busy||!S);i++)await dorme(250);if(S&&ESC&&ESC.codigo===cod){S.sync.fult=0;await sincronizar(false)}}
+async function sincronizarJa(cod){for(var i=0;i<240&&(SY.busy||!S);i++)await dorme(250);if(S&&ESC&&ESC.codigo===cod){S.sync.fult=0;for(var k=0;k<12;k++){await sincronizar(false);for(i=0;i<240&&SY.busy;i++)await dorme(250);if(!S||!ESC||ESC.codigo!==cod||SY.erro||!nPend())break}}}
 async function roda(){var ano=+$('#lo-ano').value,auto=$('#lo-auto').checked,G=grupos(),ok=0,er=0,pu=0,tot=0;ROD=true;PARAR=false;
   for(var i=0;i<G.length;i++){if(PARAR)break;var q=G[i],nome=(escolas().filter(function(x){return x.codigo===q.c})[0]||{}).nome||q.c;$('#lo-msg').innerHTML='<b>'+(i+1)+' de '+G.length+'</b> · '+esc(nome)+'…';q.l.forEach(function(x){x.st='rod';x.tx='abrindo e sincronizando…'});tab();
     try{d.close();faixa(i+1,G.length,nome);var r=await uma(q,ano,auto);
