@@ -205,5 +205,5 @@ var ir=irTab;irTab=function(t){ir.apply(this,arguments);if(TAB==='docs'){if(!pod
 var ini=iniciar;iniciar=function(){ini.apply(this,arguments);visivel()};
 var qf=querFichas;querFichas=function(){return qf()||(podeFichas()&&!SESS.local&&TAB==='docs')};
 visivel();
-window.DOCS_CICLO={DOCS:DOCS,AUTO:AUTO,doAno:doAno,AVISO:AVISO,IMP:IMP,DICA:DICA,MUDOU:MUDOU,F:F,B:B,pg:pg,pct:pct,tela:tela,folha:folha,opcoes:opcoes,finalizado:finalizado,CH:CH,M:M,ctx:ctx,DD:DD,grava:grava,val:val};
+window.DOCS_CICLO={DOCS:DOCS,AUTO:AUTO,doAno:doAno,AVISO:AVISO,IMP:IMP,DICA:DICA,MUDOU:MUDOU,F:F,B:B,pg:pg,pct:pct,tela:tela,folha:folha,opcoes:opcoes,finalizado:finalizado,CH:CH,M:M,ctx:ctx,DD:DD,cadBusca:cadBusca,grava:grava,val:val};
 })();

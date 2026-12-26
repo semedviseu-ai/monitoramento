@@ -4,7 +4,7 @@
    abre a escola → espera sincronizar → revisão → grava → envia → próxima. Uma escola por vez, nada é apagado. */
 (function(){
 'use strict';
-var IT=[],LEND=false,ROD=false,PARAR=false,FEITO='semed_lote_mat';
+var IT=[],LEND=false,ROD=false,PARAR=false,FEITO='semed_lote_mat';window.loteRoda=function(){return ROD};var _x;
 var bar=$('#es-mig');if(!bar)return;
 bar.insertAdjacentHTML('afterend','<button class="btn sm" id="es-lote" title="Escolha de uma vez os arquivos de matrícula de várias escolas (Excel, Word ou backup do HTML)">📥 Importar matrículas de várias escolas</button>');
 var d=document.createElement('dialog');d.id='dlg-lote';d.className='wide';d.style.cssText='max-width:min(1080px,96vw)';
