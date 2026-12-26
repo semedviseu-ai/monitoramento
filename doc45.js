@@ -7,7 +7,11 @@ var K=window.DOCS_CICLO,A=K.AUTO,V=K.AVISO,M=K.M,F=K.F,B=K.B;
 /* ordem dos modelos → posição da nota no sistema (COMP) e sigla do cadastro */
 var C=[['Língua Portuguesa',0,'LP'],['Artes',5,'AR'],['Educação Física',8,'EF'],['História',3,'HI'],['Geografia',4,'GE'],['Ciências',2,'CN'],['Matemática',1,'MT'],['Ensino Religioso',6,'ER'],['Educação Ambiental',7,'EA']];
 var NN=['b1','b2','r1','b3','b4','r2'];
-K.DOCS.push(['bol45','Boletim escolar','landscape','45'],['fi45','Ficha individual','portrait','45']);
+K.DOCS.push(['bol45','Boletim escolar','landscape','45'],['fi45','Ficha individual','portrait','45'],['hi45','Histórico escolar','portrait','45']);
+/* mesmo histórico do Ciclo (1º ao 9º ano), liberado pela SEMED para o 4º e 5º */
+M.hi45=function(x){return M.historico(x)};
+K.DICA.hi45='Os anos concluídos no sistema entram sozinhos. Os que o estudante fez fora você escreve na folha.';
+V.hi45=function(x){if(/^APROVADO/.test(x.c.situ||''))return [];var s=resF(x.a);return [{t:s?'Resultado de '+x.ano+': '+s+'. O '+x.n+'º ano não entra no histórico como concluído.':'O ano de '+x.ano+' ainda não tem resultado final: o '+x.n+'º ano sai em branco.'}]};
 function nt(v){return v==null||v===''?'':f1(+v)}
 /* 4,96 não vira "5,0" ao lado de REPROVADO */
 function md(v){return v==null?'':v<NOTA_MIN&&f1(v)===f1(NOTA_MIN)?v.toFixed(2).replace('.',','):f1(v)}
@@ -58,5 +62,6 @@ var st=document.createElement('style');st.textContent=
 '#dc-folha .b5f,#dc-folha .b5v{zoom:1.41}.fd.b2{padding:0}.fd.b2>.fd{position:absolute;left:0;top:0;transform-origin:0 0;break-after:auto!important;page-break-after:auto!important}.fd.cp4>.fd{transform:scale(1.4105)}.fd.vs4>.fd{height:209mm;transform:translateX(297mm) rotate(90deg) scale(1.4105)}'+
 '.fd.f45{padding:7mm 9mm 4mm 14mm;font-size:10pt;color:#12361c}.fd.f45:before{content:"";position:absolute;left:4mm;top:0;bottom:0;width:4mm;background:linear-gradient(to right,#0a5c1c 0 1.2mm,#fff 1.2mm 2.4mm,#ffc000 2.4mm 3.8mm)}.fd.f45>*{position:relative}.fd.f45>.wm{position:absolute;top:84mm;width:125mm}.fd.f45 .top{text-align:center}.fd.f45 h2{font-size:15pt;text-decoration:underline;margin:3mm 0}.fd.f45 .id{font-weight:700}.fd.f45 .id .ln{margin-top:1.3mm}.fd.f45 .fi{margin-top:3.5mm}.fd.f45 .fi th,.fd.f45 .fi td{height:5.2mm;font-size:9.5pt}.fd.f45 .fi td.l{width:39mm}.fd.f45 .fi .n{width:13mm}.fd.f45 .fi .f{min-height:4.4mm;padding:0}.fd.f45 .fi td.ld{width:36mm;background:#fff!important;vertical-align:middle;padding:1mm 1.5mm;font-weight:700;color:#12361c;text-align:left}.fd.f45 .ld .ct{text-align:center;margin-top:1mm}.fd.f45 .ld .ln{margin-top:1mm;font-size:9pt}.fd.f45 .fx1{flex:1}.fd.f45 .ld .f{font-size:8.5pt;text-align:center}.fd.f45 .rs{margin-top:2.5mm}.fd.f45 .asf{margin-top:12mm}.fd.f45 .rod{position:absolute;left:0;right:0;bottom:4mm;text-align:center;font-size:7.5pt;line-height:1.2}';
 document.head.appendChild(st);
+K.D45={NN:NN,nt:nt,md:md,ok4:ok4,comp:comp,resF:resF,liga:liga};
 K.opcoes();
 })();
