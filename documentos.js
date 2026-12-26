@@ -9,7 +9,7 @@ var BI=['1º BIM','2º BIM','3º BIM','4º BIM'],ROM=['I','II','III','IV'],CAD_K
 var MESES=['','JAN','FEV','MAR','ABR','MAI','JUN','JUL','AGO','SET','OUT','NOV','DEZ'];
 var DOCS=[['boletim','Boletim escolar','landscape'],['acomp','Ficha de acompanhamento (parecer)','landscape'],['edfis','Ficha de acompanhamento – Educação Física','landscape'],['sintese','Registro de síntese','portrait'],['historico','Histórico escolar','portrait'],['ident','Ficha de identificação','portrait']];
 /* 4º item: '' = só o Ciclo; 'est' = estudante de qualquer etapa; 'turma' = um por turma; 'avulso' = sem estudante */
-var AUTO={},AVISO={},MUDOU=[];
+var AUTO={},AVISO={},MUDOU=[],IMP={},DICA={};
 var ident=function(d){return DOCS.filter(function(x){return x[0]===d})[0]};
 
 /* ---------- dados ---------- */
@@ -147,26 +147,26 @@ sec.innerHTML='<div class="cols"><div class="card"><h2 style="margin:0">📄 Doc
 '<div class="card"><div class="bar" style="flex-wrap:wrap;gap:6px"><b id="dc-nome"></b><span class="sp"></span><button class="btn sm" id="dc-dia">⬇ Trazer pareceres do diário</button><button class="btn sm" id="dc-p1">🖨 Imprimir este</button><button class="btn sm pri" id="dc-pn">🖨 Imprimir marcados</button></div><p class="note" id="dc-dica" style="margin:6px 0">Clique em qualquer campo da folha para escrever ou corrigir. Fica salvo na ficha do estudante. Para voltar ao valor automático, apague o que digitou.</p><div class="bar" id="dc-hop" hidden style="flex-wrap:wrap;gap:10px;margin:6px 0;font-size:13px"><label style="margin:0"><input type="checkbox" id="dc-sin" checked style="width:auto;min-width:0"> Imprimir junto o Registro de Síntese</label>'+[1,2,3].map(function(n){return '<span>'+n+'º ano: <select data-hm="'+n+'" style="width:auto;padding:3px 6px"><option value="">automático</option><option value="P">progressão</option><option value="N">notas</option></select></span>'}).join('')+'</div><div id="dc-extra"></div><div class="warnbox" id="dc-av" hidden></div><div class="warnbox" id="dc-cheio" hidden>O texto marcado em vermelho passou do espaço da folha e vai sair cortado na impressão. Encurte o texto.</div><div id="dc-folha"></div></div></div>';
 $('#p-matric').after(sec);
 
-function serve(a){return tipo()?true:ehEscrita(a)}
+function serve(a){var t=tipo();return t==='45'?anoNum(a)===4||anoNum(a)===5:t?true:ehEscrita(a)}
 function turmasCi(){return turmasOrd().filter(function(t){return alunosDa(t.id).some(serve)})}
 function lista(){return DD.turma?alunosDa(DD.turma).filter(serve):[]}
 function alvo(){return tipo()==='avulso'?avulso().a:alunoDe(DD.al)}
 function cx(a){return a.id==='_avulso'?avulso():ctx(a)}
 function avisos(a){return AVISO[DD.doc]&&a?AVISO[DD.doc](cx(a)):[]}
 function trava(a){return avisos(a).some(function(v){return v.trava})}
-function opcoes(){var g=[['Todas as etapas',function(d){return d[3]}],['Ciclo de Alfabetização (1º ao 3º ano)',function(d){return !d[3]}]];
+function opcoes(){var g=[['Todas as etapas',function(d){return d[3]&&d[3]!=='45'}],['4º e 5º ano',function(d){return d[3]==='45'}],['Ciclo de Alfabetização (1º ao 3º ano)',function(d){return !d[3]}]];
   $('#dc-doc').innerHTML=g.map(function(q){return '<optgroup label="'+q[0]+'">'+DOCS.filter(q[1]).map(function(d){return '<option value="'+d[0]+'">'+d[1]+'</option>'}).join('')+'</optgroup>'}).join('')}
 function tela(){if(!S)return;var ts=turmasCi();if(!ts.some(function(t){return t.id===DD.turma})){DD.turma=ts[0]?ts[0].id:'';DD.al='';DD.marc={}}
   var tp=tipo();if(!$('#dc-doc').options.length)opcoes();$('#dc-bt').hidden=tp==='avulso';$('#dc-be').hidden=tp==='turma'||tp==='avulso';$('#dc-pn').textContent=tp==='turma'?'🖨 Imprimir todas as turmas':'🖨 Imprimir marcados';$('#dc-pn').hidden=tp==='avulso';
-  $('#dc-doc').value=DD.doc;$('#dc-tur').innerHTML=ts.map(function(t){return '<option value="'+esc(t.id)+'"'+(t.id===DD.turma?' selected':'')+'>'+esc(t.nome)+(t.turno?' · '+esc(t.turno):'')+'</option>'}).join('')||'<option value="">Nenhuma turma'+(tp?'':' de 1º a 3º ano')+' em '+anoVer()+'</option>';
+  $('#dc-doc').value=DD.doc;$('#dc-tur').innerHTML=ts.map(function(t){return '<option value="'+esc(t.id)+'"'+(t.id===DD.turma?' selected':'')+'>'+esc(t.nome)+(t.turno?' · '+esc(t.turno):'')+'</option>'}).join('')||'<option value="">Nenhuma turma'+(tp==='45'?' de 4º ou 5º ano':tp?'':' de 1º a 3º ano')+' em '+anoVer()+'</option>';
   var l=lista();if(!l.some(function(a){return a.id===DD.al}))DD.al=l[0]?l[0].id:'';
   $('#dc-list').innerHTML=l.map(function(a,i){var s=inativo(a);return '<div data-id="'+esc(a.id)+'"'+(a.id===DD.al?' class="on"':'')+'><input type="checkbox"'+(DD.marc[a.id]?' checked':'')+'><span>'+(i+1)+'. '+esc(a.nome)+(s?' <span class="note">('+esc(NOME_SIT[mvSaida(a)]||'')+')</span>':'')+'</span></div>'}).join('');conta();folha()}
 function conta(){var n=lista().filter(function(a){return DD.marc[a.id]}).length;$('#dc-n').textContent=n+' marcado(s)';$('#dc-pn').disabled=tipo()!=='turma'&&!n;$('#dc-todos').checked=n>0&&n===lista().length}
 function mede(){var n=0;sec.querySelectorAll('.dc.b').forEach(function(e){var c=e.scrollHeight>e.clientHeight+2;e.classList.toggle('cheio',c);if(c)n++});$('#dc-cheio').hidden=!n}
 function folha(){var a=alvo(),bx=$('#dc-folha'),tp=tipo(),av=avisos(a);$('#dc-nome').textContent=!a?'':tp==='turma'?(turmaDe(a.turma)||{}).nome||'':tp==='avulso'?ident(DD.doc)[1]:a.nome;
-  MUDOU.forEach(function(q){q(a)});$('#dc-av').hidden=!av.length;$('#dc-av').innerHTML=av.map(function(v){return (v.trava?'⛔ ':'⚠️ ')+esc(v.t)}).join('<br>');$('#dc-dica').textContent=tp==='est'||tp==='avulso'?'Clique no texto para corrigir. A correção vale só para esta impressão; os nomes de quem assina ficam guardados para a escola.':'Clique em qualquer campo da folha para escrever ou corrigir. Fica salvo'+(tp==='turma'?' para a turma':' na ficha do estudante')+'. Para voltar ao valor automático, apague o que digitou.';$('#dc-p1').disabled=!a||av.some(function(v){return v.trava});$('#dc-dia').disabled=!a;$('#dc-dia').hidden=['boletim','acomp'].indexOf(DD.doc)<0;
+  MUDOU.forEach(function(q){q(a)});$('#dc-av').hidden=!av.length;$('#dc-av').innerHTML=av.map(function(v){return (v.trava?'⛔ ':'⚠️ ')+esc(v.t)}).join('<br>');$('#dc-dica').textContent=DICA[DD.doc]?DICA[DD.doc]+' Endereço, filiação e observação você escreve na folha e ficam na ficha do estudante.':tp==='est'||tp==='avulso'?'Clique no texto para corrigir. A correção vale só para esta impressão; os nomes de quem assina ficam guardados para a escola.':'Clique em qualquer campo da folha para escrever ou corrigir. Fica salvo'+(tp==='turma'?' para a turma':' na ficha do estudante')+'. Para voltar ao valor automático, apague o que digitou.';$('#dc-p1').disabled=!a||av.some(function(v){return v.trava});$('#dc-dia').disabled=!a;$('#dc-dia').hidden=['boletim','acomp'].indexOf(DD.doc)<0;
   $('#dc-hop').hidden=DD.doc!=='historico'||!a;if(a)sec.querySelectorAll('[data-hm]').forEach(function(e){e.value=((S.fichas[a.id]||{}).dc||{})['hm_'+e.dataset.hm]||''});
-  if(!a){bx.innerHTML='<p class="note">'+(tp?'Nenhuma turma com estudantes neste ano letivo.':'Escolha uma turma de 1º a 3º ano.')+'</p>';return}var t=bx.scrollTop;if(av.some(function(v){return v.trava})){bx.innerHTML='<p class="note" style="padding:30px;text-align:center">Este documento não pode ser emitido para este estudante. Veja o motivo no aviso acima.</p>';return}bx.innerHTML=M[DD.doc](cx(a));bx.scrollTop=t;mede()}
+  if(!a){bx.innerHTML='<p class="note">'+(tp==='45'?'Nenhuma turma de 4º ou 5º ano neste ano letivo.':tp?'Nenhuma turma com estudantes neste ano letivo.':'Escolha uma turma de 1º a 3º ano.')+'</p>';return}var t=bx.scrollTop;if(av.some(function(v){return v.trava})){bx.innerHTML='<p class="note" style="padding:30px;text-align:center">Este documento não pode ser emitido para este estudante. Veja o motivo no aviso acima.</p>';return}bx.innerHTML=M[DD.doc](cx(a));bx.scrollTop=t;mede()}
 $('#dc-doc').onchange=function(){DD.doc=this.value;$('#dc-folha').scrollTop=0;tela()};$('#dc-tur').onchange=function(){DD.turma=this.value;DD.al='';DD.marc={};tela()};
 $('#dc-todos').onchange=function(){var on=this.checked;lista().forEach(function(a){if(on)DD.marc[a.id]=1;else delete DD.marc[a.id]});tela()};
 $('#dc-list').onclick=function(ev){var d=ev.target.closest('[data-id]');if(!d)return;var id=d.dataset.id;if(ev.target.tagName==='INPUT'){if(ev.target.checked)DD.marc[id]=1;else delete DD.marc[id];conta();return}DD.al=id;tela()};
@@ -179,7 +179,7 @@ sec.addEventListener('focusout',function(ev){var e=ev.target;if(!e.classList||!e
 var stp=document.createElement('style');document.body.appendChild(stp);
 window.addEventListener('beforeprint',function(){stp.textContent='@page{size:A4 '+(document.querySelector('#print>.fd.portrait')?'portrait':'landscape')+';margin:0}'});
 function imprimir(l){var tv=l.filter(trava);if(tv.length){l=l.filter(function(a){return tv.indexOf(a)<0});toast(tv.length+' não impresso(s), porque a situação não permite este documento: '+tv.slice(0,3).map(function(a){return a.nome}).join(', ')+(tv.length>3?'…':''),7000)}if(!l.length)return;
-  $('#print').innerHTML=l.map(function(a){var x=cx(a);return M[DD.doc](x)+(DD.doc==='historico'&&$('#dc-sin').checked?M.sintese(x):'')}).join('');$('#print').querySelectorAll('[contenteditable]').forEach(function(e){e.removeAttribute('contenteditable')});
+  $('#print').innerHTML=IMP[DD.doc]?IMP[DD.doc](l.map(cx)):l.map(function(a){var x=cx(a);return M[DD.doc](x)+(DD.doc==='historico'&&$('#dc-sin').checked?M.sintese(x):'')}).join('');$('#print').querySelectorAll('[contenteditable]').forEach(function(e){e.removeAttribute('contenteditable')});
   setTimeout(function(){window.print()},200)}
 $('#dc-p1').onclick=function(){var a=alvo();if(a)imprimir([a])};$('#dc-pn').onclick=function(){if(tipo()==='turma'){imprimir(turmasCi().map(function(t){return alunosDa(t.id)[0]}));return}imprimir(lista().filter(function(a){return DD.marc[a.id]}))};
 
@@ -201,5 +201,5 @@ var ir=irTab;irTab=function(t){ir.apply(this,arguments);if(TAB==='docs'){if(!pod
 var ini=iniciar;iniciar=function(){ini.apply(this,arguments);visivel()};
 var qf=querFichas;querFichas=function(){return qf()||(podeFichas()&&!SESS.local&&TAB==='docs')};
 visivel();
-window.DOCS_CICLO={DOCS:DOCS,AUTO:AUTO,AVISO:AVISO,MUDOU:MUDOU,F:F,B:B,pg:pg,pct:pct,tela:tela,folha:folha,opcoes:opcoes,finalizado:finalizado,CH:CH,M:M,ctx:ctx,DD:DD,grava:grava,val:val};
+window.DOCS_CICLO={DOCS:DOCS,AUTO:AUTO,AVISO:AVISO,IMP:IMP,DICA:DICA,MUDOU:MUDOU,F:F,B:B,pg:pg,pct:pct,tela:tela,folha:folha,opcoes:opcoes,finalizado:finalizado,CH:CH,M:M,ctx:ctx,DD:DD,grava:grava,val:val};
 })();
