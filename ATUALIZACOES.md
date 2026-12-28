@@ -2,6 +2,14 @@
 
 Toda conversa anota aqui ao terminar. Regras em `CLAUDE.md`.
 
+## 28/12/2026 17:00 · 2.69 (inclui o que entrou na 2.66, 2.67 e 2.68)
+- **2.69:** a Declaração de matrícula e frequência não cita mais o Programa Bolsa Família no texto ("para os devidos fins"), para servir a outras finalidades. Na lista de documentos o nome continua com "(Bolsa Família)", para a escola achar.
+- **2.68:** junção das declarações novas com o resumo do município e a tabela única de "Matrícula e Censo da rede".
+- **2.67:** declarações seguem a data de emissão ("está matriculado e frequentando as aulas até a presente data" / "esteve matriculado"), com a caixa "Está frequentando as aulas"; a lista de Documentos mostra só as etapas que a escola tem no ano aberto (`etapasEsc` em `documentos.js`).
+- **2.66:** topo igual ao do Controle de Veículo e do Setor de Arquivo.
+- **Não desfazer:** topo novo, lista por etapa, texto conforme a data, `mrResumoTab` e a opção "todas as escolas numa tabela só".
+- O Apps Script não mudou.
+
 ## 28/12/2026 16:45 · dados da central (programa continua na 2.68)
 - Escola **Prof. Manoel Eduardo da Silva França** (`manoel.eduardo.silva`): polo corrigido de LIMONDEUA para **MARATAÚNA**, confirmado pelo Robson. Abas da planilha central: ACESSOS, TURMAS, ALUNOS, LS_MOVIMENTACAO e LS_FREQUENCIA.
 - **Não desfazer.** Se alguma rotina voltar a gravar LIMONDEUA nessa escola, a origem é a planilha de 2026; corrija lá.
