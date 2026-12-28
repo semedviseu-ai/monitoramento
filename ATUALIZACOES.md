@@ -2,6 +2,12 @@
 
 Toda conversa anota aqui ao terminar. Regras em `CLAUDE.md`.
 
+## 28/12/2026 17:19 · 2.70 · Busca ativa não carregava para o técnico
+- A lista de transferidos e desistentes do Painel da Rede agora é montada com as escolas guardadas no computador (seção 6 de `relatorios.js`). Conferida com os dados de 2026: os mesmos 598 registros que a central devolve.
+- A central (ação `movimentacao`) só é chamada se nenhuma escola estiver guardada ou se a pessoa pedir; nesse caso aparece a contagem de segundos e o botão fica travado, para não repetir o pedido.
+- **Não desfazer:** `relatorios.js` troca o clique de `#mv-go` e `#mv-ano`; o `mvConsultar` do `index.html` ficou só de reserva.
+- O Apps Script não mudou.
+
 ## 28/12/2026 17:00 · 2.69 (inclui o que entrou na 2.66, 2.67 e 2.68)
 - **2.69:** a Declaração de matrícula e frequência não cita mais o Programa Bolsa Família no texto ("para os devidos fins"), para servir a outras finalidades. Na lista de documentos o nome continua com "(Bolsa Família)", para a escola achar.
 - **2.68:** junção das declarações novas com o resumo do município e a tabela única de "Matrícula e Censo da rede".

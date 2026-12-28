@@ -4,6 +4,7 @@
    2. Cartão "Neste computador" na aba Sincronizar, com o botão de guardar tudo.
    3. Mesma escola aberta em duas janelas do mesmo navegador: a primeira salva e pausa (uma não apaga o que a outra fez).
    4. Troca de usuário: envia as pendências antes de sair e avisa quem entra depois.
+   6. Busca ativa montada com os dados guardados (2.70): ver a seção 6.
    5. Menos consultas à central: o Painel da Rede reaproveita a consulta por 10 minutos. */
 (function(){
 'use strict';
@@ -148,5 +149,52 @@ var oa=abrirEscola;abrirEscola=function(e){var w=null,mesma=S&&ESC&&ESC.codigo==
   return Promise.resolve(oa.apply(this,arguments)).then(function(r){if(w)w.then(function(t){if(t==='ocupada'){S=null;cobre(['Importação em andamento','Outra janela está importando dados para esta escola. Espere terminar para abrir aqui.'],'Tentar de novo')}});herdou();return r})};
 /* a página pode ter começado a abrir a escola antes deste arquivo: abre de novo, já combinando com as outras janelas */
 if(BC&&SESS&&ESC&&!ehTec()){S=null;abrirEscola(ESC)}else setTimeout(herdou,1500);
+/* ---------- 6. busca ativa (transferidos e desistentes) pelos dados guardados neste computador (2.70) ----------
+   A consulta na central lê a rede inteira e pode passar do limite de espera. Aqui a lista sai do que já está guardado;
+   a central só entra se a pessoa pedir ou se ainda não houver nenhuma escola guardada. */
+(function(){
+var go=$('#mv-go'),res=$('#mv-res');if(!go||!res)return;
+var ft=document.createElement('div');ft.id='mv-fonte';ft.className='note';ft.style.cssText='margin:4px 0 6px';res.parentNode.insertBefore(ft,res);
+var OC=false,NM={T:1,D:1,F:1};
+function bimSaida(a){var s=mvSaida(a),b=0;for(var i=3;i>=0;i--){var v=String(a.sit[i]||'').toUpperCase();if(!v)continue;if(v===s)b=i+1;else break}return b||''}
+async function monta(ano,l,prog){
+  var itens=[],ativos={},anos={};anos[ANO_LETIVO]=1;
+  for(var i=0;i<l.length;i++){var e=l[i],X=await dados(e);
+    if(X&&X.turmas)com(X,e,function(){var tm={},po=normPolo(e.polo)||'(sem polo)';X.turmas.forEach(function(t){tm[t.id]=t;anos[anoDe(t)]=1});
+      X.alunos.forEach(function(a){var t=tm[a.turma];if(!t)return;var al=anoDe(t);if(al!==ano&&al!==ano+1)return;var s=mvSaida(a);
+        if(!NM[s]){var k=norm(a.nome);if(k)(ativos[k]=ativos[k]||[]).push({c:e.codigo,e:e.nome,t:t.nome,al:al,na:a.nasc||''});return}
+        if(al!==ano)return;var o=planoAluno(a);
+        itens.push({p:po,c:e.codigo,e:e.nome,t:t.nome,a:o.ano||'',tn:o.turno||t.turno||'',n:a.nome,na:o.nasc||'',s:s,d:(a.mv&&a.mv.d)||(a.sm&&a.sm.d)||'',b:bimSaida(a),
+          dt:o.mov_destino||'',de:o.mov_escola||'',dm:o.mov_municipio||'',mo:o.mov_motivo||'',bu:o.mov_busca||'',ct:o.mov_contato||'',ob:o.mov_obs||''})})});
+    if(i%8===7){if(prog)prog(i+1,l.length);await new Promise(function(r){setTimeout(r,0)})}}
+  /* mesmo nome em turma ativa de OUTRA escola; se as duas fichas têm nascimento, ele precisa ser igual */
+  itens.forEach(function(x){x.r=(ativos[norm(x.n)]||[]).filter(function(z){return z.c!==x.c&&!(x.na&&z.na&&x.na!==z.na)}).map(function(z){return {e:z.e,t:z.t,al:z.al,n:!!(x.na&&z.na)}})});
+  itens.sort(function(a,b){return (a.p+a.e+a.t+a.n).localeCompare(b.p+b.e+b.t+b.n,'pt-BR')});
+  return {ok:true,ano:ano,anos:Object.keys(anos).map(Number).sort(),itens:itens,pc:1}}
+function lista(){return (SESS&&SESS.escolas)||[]}
+function fonte(){var l=lista(),f=faltam(l),tem=l.filter(function(e){return f.indexOf(e)<0}),t=tem.length?desde(tem):0;
+  if(!MV){ft.innerHTML='';return}
+  if(!MV.pc){ft.innerHTML='☁ Lista consultada na central.';return}
+  ft.innerHTML='💻 Lista montada neste computador, com dados de <b>'+(t?fmtDT(t):'—')+'</b> · '+tem.length+' de '+l.length+' escolas'+(f.length?' <span class="chip a">faltam '+f.length+' escola(s) nesta lista</span>':'')+
+    (podeRede()?' <button class="btn sm" data-mvb="atu">'+(f.length?'⬇ Baixar as que faltam e atualizar':'⟳ Buscar novidades')+'</button>'+(f.length?' <button class="btn sm" data-mvb="cen">☁ Consultar na central (pode demorar)</button>':''):'')}
+function guarda(){try{localStorage.setItem('semed_mv_rede',JSON.stringify(MV))}catch(e){}mvDesenha();fonte()}
+function erro(m){res.innerHTML='<span style="color:var(--perigo)">'+esc(m)+'</span>'}
+async function ocupado(faz){if(OC)return;OC=true;go.disabled=true;var bs=ft.querySelectorAll('button');[].forEach.call(bs,function(b){b.disabled=true});
+  try{await faz()}catch(e){erro(e.message||String(e))}finally{OC=false;go.disabled=false;[].forEach.call(ft.querySelectorAll('button'),function(b){b.disabled=false})}}
+function anoSel(){return +$('#mv-ano').value||ANO_LETIVO}
+async function doPc(){var l=lista(),f=faltam(l),tem=l.filter(function(e){return f.indexOf(e)<0});
+  res.textContent='Montando a lista neste computador…';MV=await monta(anoSel(),tem,function(a,t){res.textContent='Montando a lista neste computador: '+a+' de '+t+' escolas…'});guarda()}
+async function daCentral(){if(!podeChamar()){erro('Sem conexão com a central.');return}
+  var t0=Date.now(),tic=function(){res.textContent='Consultando a central, que confere a rede inteira… '+Math.round((Date.now()-t0)/1000)+' s (pode levar até 2 minutos; não precisa clicar de novo)'},tm=setInterval(tic,1000);tic();
+  try{var r=await chamar({acao:'movimentacao',ano:anoSel()});clearInterval(tm);MV=r;guarda()}finally{clearInterval(tm)}}
+async function consulta(){var l=lista();if(!l.length){erro('Nenhuma escola neste acesso.');return}
+  if(faltam(l).length===l.length)await daCentral();else await doPc()}
+go.onclick=function(){ocupado(consulta)};$('#mv-ano').onchange=function(){ocupado(consulta)};
+ft.onclick=function(ev){var b=ev.target.closest&&ev.target.closest('[data-mvb]');if(!b)return;
+  if(b.dataset.mvb==='cen')ocupado(daCentral);
+  else ocupado(async function(){await baixa(lista(),function(a,t){res.textContent='Buscando novidades na central: '+a+' de '+t+' escolas…'});await doPc()})};
+fonte();
+window.MVPC={monta:monta,consulta:consulta};
+})();
 window.RELPC={local:local,pcTela:pcTela};
 })();
