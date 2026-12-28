@@ -2,9 +2,10 @@
 
 Toda conversa anota aqui ao terminar. Regras em `CLAUDE.md`.
 
-## 28/12/2026 19:53 · 2.71 · proteção contra clique repetido
-- Arquivo novo `clique.js` (carregado logo depois de `logos.js`): embrulha `chamar`. Pedido igual ainda em andamento não vai de novo à central; o botão que pediu fica travado (`data-ocup`) até a resposta; clique duplo rápido (menos de 0,4 s) vale por um.
-- **Não desfazer:** `clique.js` precisa vir antes dos outros arquivos. Botão que deva aceitar cliques seguidos (avançar, somar) leva `data-rep`. Botão de parar um pedido precisa ter "Parar", "Cancelar" ou "Fechar" no texto.
+## 28/12/2026 20:23 · 2.72 · documentos da Educação Infantil
+- Arquivo novo `docei.js`: declaração da situação escolar, ficha de identificação da criança e parecer descritivo, nos modelos da Coordenação de Educação Infantil. Só aparecem para a escola que tem turma de Educação Infantil (tipo `ei` em `documentos.js`).
+- **Não desfazer:** na declaração, os quadros que não valem saem com traço; as autorizações de imagem e de emergência não vêm marcadas (quem decide é a família).
+- "Grupo" usa os nomes da rede (CBP I a III, CP IV e V); a coordenação ainda pode pedir para trocar.
 - O Apps Script não mudou.
 
 ## 28/12/2026 17:19 · 2.70 · Busca ativa não carregava para o técnico
