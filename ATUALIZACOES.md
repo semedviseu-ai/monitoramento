@@ -2,6 +2,11 @@
 
 Toda conversa anota aqui ao terminar. Regras em `CLAUDE.md`.
 
+## 28/12/2026 19:53 · 2.71 · proteção contra clique repetido
+- Arquivo novo `clique.js` (carregado logo depois de `logos.js`): embrulha `chamar`. Pedido igual ainda em andamento não vai de novo à central; o botão que pediu fica travado (`data-ocup`) até a resposta; clique duplo rápido (menos de 0,4 s) vale por um.
+- **Não desfazer:** `clique.js` precisa vir antes dos outros arquivos. Botão que deva aceitar cliques seguidos (avançar, somar) leva `data-rep`. Botão de parar um pedido precisa ter "Parar", "Cancelar" ou "Fechar" no texto.
+- O Apps Script não mudou.
+
 ## 28/12/2026 17:19 · 2.70 · Busca ativa não carregava para o técnico
 - A lista de transferidos e desistentes do Painel da Rede agora é montada com as escolas guardadas no computador (seção 6 de `relatorios.js`). Conferida com os dados de 2026: os mesmos 598 registros que a central devolve.
 - A central (ação `movimentacao`) só é chamada se nenhuma escola estiver guardada ou se a pessoa pedir; nesse caso aparece a contagem de segundos e o botão fica travado, para não repetir o pedido.
