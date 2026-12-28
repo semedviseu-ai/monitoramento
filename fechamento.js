@@ -11,7 +11,7 @@ function lanc4(a){return ehInfA(a)?true:ehCiclo(a)?a.ne[3]!=null:a.n.b4.some(fun
 function falta(a){var t=turmaDe(a.turma);if(!t||inativo(a))return {};return {au:!aulas4(t,a),nt:!lanc4(a),pr:!pres4(a)}}
 function frase(a){var f=falta(a),l=[];if(f.au)l.push('as aulas dadas no 4º bimestre (é da turma inteira)');if(f.nt)l.push(ehCiclo(a)?'o nível de escrita do 4º bimestre':'as notas do 4º bimestre');if(f.pr)l.push('a presença do 4º bimestre');
   return l.length>1?l.slice(0,-1).join(', ')+' e '+l[l.length-1]:l[0]||''}
-var NOVO={boletim:1,bol45:1,fi45:1,hi45:1,historico:1,ident:1,boleja:1,fieja:1,hieja:1};
+var NOVO={boletim:1,bol45:1,fi45:1,hi45:1,historico:1,ident:1,boleja:1,fieja:1,hieja:1,bol69:1,fi69:1,hi69:1,id69:1};
 Object.keys(NOVO).forEach(function(d){var v=V[d];V[d]=function(x){var l=v?v(x):[],s=x.a&&x.a.id!=='_avulso'?frase(x.a):'';if(!s||x.c.ina)return l;
   l=l.filter(function(q){return !/ainda não tem resultado final/.test(q.t)});l.unshift({t:x.c.fech?'O resultado saiu sem '+s+'. Complete para a frequência do ano ficar certa.':'O resultado final ainda não aparece porque falta lançar '+s+'.'+(x.ano===2026?' Se a escola ainda usa a planilha de 2026, lance nela.':''),lanc:'b4'});return l}});
 function vai(t,e){S.ui.turma=t;S.ui.etapa=e||'b4';salvar(true);irTab('lanc')}
