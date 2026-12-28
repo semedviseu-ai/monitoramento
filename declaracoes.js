@@ -4,7 +4,7 @@
 (function(){
 'use strict';
 var K=window.DOCS_CICLO,A=K.AUTO,V=K.AVISO,M=K.M,F=K.F,DD=K.DD;
-K.DOCS.unshift(['dmat','Declaração de matrícula','portrait','est'],['dfreq','Declaração de frequência','portrait','est'],['dtransf','Declaração de transferência','portrait','est'],['dconc','Declaração de conclusão','portrait','est'],['dvaga','Declaração de vaga','portrait','avulso'],['ata','Ata de resultados finais','landscape','turma']);
+K.DOCS.unshift(['dmat','Declaração de matrícula','portrait','est'],['dfreq','Declaração de frequência','portrait','est'],['dbf','Declaração de matrícula e frequência (Bolsa Família)','portrait','est'],['dtransf','Declaração de transferência','portrait','est'],['dconc','Declaração de conclusão','portrait','est'],['dvaga','Declaração de vaga','portrait','avulso'],['ata','Ata de resultados finais','landscape','turma']);
 var FINS=['','Programa Bolsa Família','transporte escolar','comprovação no trabalho do responsável','benefício do INSS','matrícula em outro curso ou atividade'];
 var MES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'],DIAS=['','primeiro','dois','três','quatro','cinco','seis','sete','oito','nove','dez','onze','doze','treze','quatorze','quinze','dezesseis','dezessete','dezoito','dezenove','vinte','vinte e um','vinte e dois','vinte e três','vinte e quatro','vinte e cinco','vinte e seis','vinte e sete','vinte e oito','vinte e nove','trinta','trinta e um'];
 function g(x,f,m){return x.a.sexo==='F'?f:x.a.sexo==='M'?m:m+'(a)'}
@@ -19,6 +19,13 @@ function de(s){return s.replace(/^o /,'do ').replace(/^a /,'da ')}
 function turno(t){var s=norm(t.turno);return /MANH|MATUT/.test(s)?', no turno da manhã':/TARDE|VESPERT/.test(s)?', no turno da tarde':/NOITE|NOTURN/.test(s)?', no turno da noite':/INTEGRAL/.test(s)?', em tempo integral':''}
 function pessoa(x){var a=x.a,f=x.f,s='**'+a.nome+'**',s0=s,p=[f.mae,f.pai].filter(Boolean),cpf=K.val(x,'cpf');
   if(isoOk(a.nasc))s+=', '+g(x,'nascida','nascido')+' em '+fmtNasc(a.nasc);if(cpf)s+=', CPF nº '+cpf;if(p.length)s+=', '+g(x,'filha','filho')+' de '+p.join(' e de ');return s===s0?s+' ':s+', '}
+function nis(x){return String(K.val(x,'nis')||'').replace(/\D/g,'')}
+/* 2.67: situação no dia da emissão — 'fut' ano que vem · 'curso' estudando · 'fim' resultado lançado ou ano encerrado · 'saiu' T ou D */
+function momento(x){var h=new Date().getFullYear(),s=mvSaida(x.a);return /^[TDF]$/.test(s)?'saiu':x.ano>h?'fut':x.ano<h||fechou(x)?'fim':'curso'}
+/* "frequentando as aulas": já vem marcado quando há presença no último bimestre lançado ou a partir de março; a escola pode desmarcar */
+function freqta(x){var k=x.a.id,B,u;if(DD.frq&&DD.frq[k]!=null)return DD.frq[k];B=bims(x).filter(function(b){return b.q!=null});u=B[B.length-1];return u?u.p>0:new Date().getMonth()>1}
+function cursa(x){return momento(x)==='curso'&&freqta(x)?' e frequentando as aulas até a presente data':''}
+function saida(x){var d=dataSaida(x.a);return d?' até '+fmtNasc(d):''}
 function escola(){return '**'+(ESC.nome||'')+'**'}
 function fim(){return DD.fim?' Esta declaração é emitida a pedido da parte interessada, para fins de '+(/^Programa/.test(DD.fim)?'acompanhamento no '+DD.fim:DD.fim)+'.':''}
 var PORV='\n\nPor ser verdade, firmamos a presente declaração.';
@@ -31,9 +38,11 @@ A.v_data=function(){return longa(new Date())};
 A.e_dirn=function(x){return x.de.diretor||''};
 A.v_txt=function(x){var a=x.a,n=x.n,hoje=new Date().getFullYear();
   if(DD.doc==='dmat'){var fut=x.ano>hoje,q=', '+em(oo(n)+etapa(n))+', turma '+(x.t.nome||'______')+turno(x.t);
-    return 'Declaramos, para os devidos fins, que '+pessoa(x)+''+(fut?'encontra-se '+g(x,'matriculada','matriculado')+' nesta escola, '+escola()+q+', para o ano letivo de '+x.ano:fechou(x)?'esteve regularmente '+g(x,'matriculada','matriculado')+' nesta escola, '+escola()+', e cursou'+q.replace(/^, n([oa]) /,' $1 ')+', no ano letivo de '+x.ano:'está regularmente '+g(x,'matriculada','matriculado')+' nesta escola, '+escola()+q+', no ano letivo de '+x.ano)+'.'+fim()+PORV}
+    return 'Declaramos, para os devidos fins, que '+pessoa(x)+''+(fut?'encontra-se '+g(x,'matriculada','matriculado')+' nesta escola, '+escola()+q+', para o ano letivo de '+x.ano:fechou(x)?'esteve regularmente '+g(x,'matriculada','matriculado')+' nesta escola, '+escola()+', e cursou'+q.replace(/^, n([oa]) /,' $1 ')+', no ano letivo de '+x.ano:(momento(x)==='curso'?'está':'esteve')+' regularmente '+g(x,'matriculada','matriculado')+cursa(x)+' nesta escola, '+escola()+q+', no ano letivo de '+x.ano)+'.'+fim()+PORV}
   if(DD.doc==='dfreq'){var B=bims(x),u=-1;B.forEach(function(b,i){if(b.q!=null)u=i});
-    return 'Declaramos, para os devidos fins, que '+pessoa(x)+''+g(x,'matriculada','matriculado')+' nesta escola, '+escola()+', '+em(oo(n)+etapa(n))+', turma '+(x.t.nome||'______')+turno(x.t)+', teve, no ano letivo de '+x.ano+', frequência de **'+(x.c.fg==null?'____':f1(x.c.fg))+'%**, conforme os registros da escola até o '+(u<0?'__':u+1)+'º bimestre.'+fim()+PORV}
+    return 'Declaramos, para os devidos fins, que '+pessoa(x)+''+(momento(x)==='curso'?'está '+g(x,'matriculada','matriculado')+cursa(x):momento(x)==='saiu'?'esteve '+g(x,'matriculada','matriculado')+saida(x):'esteve '+g(x,'matriculada','matriculado'))+' nesta escola, '+escola()+', '+em(oo(n)+etapa(n))+', turma '+(x.t.nome||'______')+turno(x.t)+', no ano letivo de '+x.ano+', com frequência de **'+(x.c.fg==null?'____':f1(x.c.fg))+'%**, conforme os registros da escola até o '+(u<0?'__':u+1)+'º bimestre.'+fim()+PORV}
+  if(DD.doc==='dbf'){var Q=bims(x),w=-1,ni=nis(x),mo=momento(x);Q.forEach(function(b,i){if(b.q!=null)w=i});
+    return 'Declaramos, para fins de acompanhamento da frequência escolar no **Programa Bolsa Família**, que '+(ni?pessoa(x).replace(/,? $/,', ')+'NIS nº '+ni+', ':pessoa(x))+(mo==='curso'?'está '+g(x,'matriculada','matriculado')+cursa(x):mo==='fut'?'encontra-se '+g(x,'matriculada','matriculado'):'esteve '+g(x,'matriculada','matriculado')+(mo==='saiu'?saida(x):''))+' nesta escola, '+escola()+', '+em(oo(n)+etapa(n))+', turma '+(x.t.nome||'______')+turno(x.t)+(mo==='fut'?', para o ano letivo de ':', no ano letivo de ')+x.ano+(x.c.fg==null||w<0?'':', com frequência de **'+f1(x.c.fg)+'%**'+(mo==='fim'&&w===3?' no ano':' nos registros da escola até o '+(w+1)+'º bimestre'))+'.'+PORV}
   if(DD.doc==='dtransf'){var m=a.mv||{},ap=ok(x),rep=fechou(x)&&!ap;
     return 'Declaramos, para fins de transferência, que '+pessoa(x)+''+(fechou(x)?'cursou '+oo(n)+etapa(n)+', turma '+(x.t.nome||'______')+', no ano letivo de '+x.ano+', nesta escola, '+escola()+', e está '+g(x,'apta','apto')+' a cursar '+(rep?'novamente '+oo(n)+etapa(n):proxO(n)):'estava '+g(x,'matriculada','matriculado')+' nesta escola, '+escola()+', '+em(oo(n)+etapa(n))+', turma '+(x.t.nome||'______')+', no ano letivo de '+x.ano+', e está '+g(x,'apta','apto')+' a prosseguir os estudos '+em(oo(n)+etapa(n)))+'.'+
       (m.dt==='REDE'&&m.en?' Escola de destino informada: '+m.en+'.':'')+'\n\n'+(ehInf(n)?'A documentação escolar será entregue no prazo de 30 (trinta) dias, período em que esta declaração a substitui':'O histórico escolar será entregue no prazo de 30 (trinta) dias, período em que esta declaração o substitui')+' para fins de matrícula.'}
@@ -46,6 +55,7 @@ function falta(x){var l=[];if(!isoOk(x.a.nasc))l.push('data de nascimento');if(!
 function semAno(x){return x.n==null?[{t:'O ano de estudo não está informado (aba Turmas e estudantes).',trava:1}]:[]}
 V.dmat=function(x){var s=mvSaida(x.a);return semAno(x).concat(/^[TDF]$/.test(s)?[{t:'Situação: '+NOME_SIT[s]+'. Não cabe declarar matrícula.'+(s==='T'?' Use a Declaração de transferência.':''),trava:1}]:[],falta(x))};
 V.dfreq=function(x){return semAno(x).concat(mvSaida(x.a)==='F'?[{t:'Situação: Falecido(a).',trava:1}]:[],x.c.fg==null?[{t:'Não há frequência lançada para este estudante em '+x.ano+'.',trava:1}]:[],/^[TD]$/.test(mvSaida(x.a))?[{t:'Situação: '+NOME_SIT[mvSaida(x.a)]+'. A frequência vale até a saída.'}]:[],falta(x))};
+V.dbf=function(x){var s=mvSaida(x.a);return semAno(x).concat(s==='F'?[{t:'Situação: Falecido(a).',trava:1}]:[],/^[TD]$/.test(s)?[{t:'Situação: '+NOME_SIT[s]+'. A declaração sai no passado ("esteve matriculado").'}]:[],nis(x)?[]:[{t:'Falta o NIS. Informe em Alertas → Bolsa Família ou na Ficha de identificação. O texto sai sem o número.'}],x.c.fg==null?[{t:'Ainda não há frequência lançada em '+x.ano+'. A declaração sai sem o percentual.'}]:[],falta(x))};
 V.dtransf=function(x){var s=mvSaida(x.a);return semAno(x).concat(s==='F'||s==='D'?[{t:'Situação: '+NOME_SIT[s]+'. Corrija a situação antes de emitir a transferência.',trava:1}]:s!=='T'?[{t:'O estudante ainda não está marcado como transferido (T) em Lançamentos.'}]:[],falta(x))};
 V.dconc=function(x){var s=sitFinal(x.a);return semAno(x).concat(ok(x)?[]:[{t:s==='CURS'?'O ano letivo ainda não tem resultado final para este estudante.':'Resultado final: '+resTxt(x.a,s)+'. Não cabe declaração de conclusão.',trava:1}],falta(x))};
 V.ata=function(x){var c=alunosDa(x.t.id).filter(function(a){return sitFinal(a)==='CURS'}).length;return c?[{t:c+' estudante(s) sem resultado final. A ata sai marcada como PRÉVIA até tudo ser lançado.'}]:[]};
@@ -58,9 +68,10 @@ function decl(tit,meio){return function(x){var rod=x.cod?'ID do estudante: '+esc
   return K.pg('portrait','dec','<img class="wm" src="'+DOC_BRASAO+'">'+cab()+linEsc()+'<h1>'+tit+'</h1><div class="dc b dt" contenteditable="plaintext-only" data-k="v_txt">'+negrito(K.val(x,'v_txt'))+'</div>'+(meio?meio(x):'')+
     '<p class="ddt">Viseu-PA, '+F(x,'v_data','min-width:50mm')+'.</p>'+assina(x,[['e_dirn','Diretor(a) / Responsável pela escola'],['e_secn','Secretário(a) Escolar']])+'<div class="drod">'+rod+'Emitida pelo Monitoramento Escolar – SEMED Viseu em '+fmtNasc(hojeISO())+'. Válida com assinatura e carimbo da escola.</div>')}}
 M.dmat=decl('DECLARAÇÃO DE MATRÍCULA');M.dtransf=decl('DECLARAÇÃO DE TRANSFERÊNCIA');M.dconc=decl('DECLARAÇÃO DE CONCLUSÃO');M.dvaga=decl('DECLARAÇÃO DE VAGA');
-M.dfreq=decl('DECLARAÇÃO DE FREQUÊNCIA',function(x){var B=bims(x),P=0,T=0,un=ehFinais(x.a)?'Horas-aula registradas':'Dias letivos registrados';B.forEach(function(b){P+=b.p||0;T+=b.f||0});
+function tabFreq(x){var B=bims(x),P=0,T=0,un=ehFinais(x.a)?'Horas-aula registradas':'Dias letivos registrados';B.forEach(function(b){P+=b.p||0;T+=b.f||0});
   var tr=function(r,p,f,q){return '<tr><th>'+r+'</th><td>'+(p==null&&f==null?'–':(p||0)+(f||0))+'</td><td>'+(p==null?'–':p)+'</td><td>'+(f==null?'–':f)+'</td><td>'+(q==null?'–':f1(q)+'%')+'</td></tr>'};
-  return '<table class="dfr"><tr><th>Bimestre</th><th>'+un+'</th><th>Presenças</th><th>Faltas</th><th>Frequência</th></tr>'+B.map(function(b,i){return tr((i+1)+'º',b.p,b.f,b.q)}).join('')+tr('Total',P+T?P:null,P+T?T:null,x.c.fg)+'</table>'});
+  return '<table class="dfr"><tr><th>Bimestre</th><th>'+un+'</th><th>Presenças</th><th>Faltas</th><th>Frequência</th></tr>'+B.map(function(b,i){return momento(x)!=='fim'&&b.p==null&&b.f==null?'':tr((i+1)+'º',b.p,b.f,b.q)}).join('')+tr('Total',P+T?P:null,P+T?T:null,x.c.fg)+'</table>'}
+M.dfreq=decl('DECLARAÇÃO DE FREQUÊNCIA',tabFreq);M.dbf=decl('DECLARAÇÃO DE MATRÍCULA E FREQUÊNCIA',function(x){return x.c.fg==null?'':tabFreq(x)});
 
 /* ---------- ata de resultados finais ---------- */
 var CUR={LP:'Língua Portuguesa',MT:'Matemática',CN:'Ciências',HI:'História',GE:'Geografia',AR:'Artes',ER:'Ensino Religioso',EA:'Educação Ambiental',EF:'Educação Física',AM:'Estudos Amazônicos',LI:'Língua Inglesa'};
@@ -87,10 +98,11 @@ A.t_atac=function(x){var c=x.de.coord||[];return c.length===1?c[0].n:''};
 
 /* ---------- opções na tela ---------- */
 var ex=$('#dc-extra');ex.style.cssText='font-size:13px;margin:6px 0';
-ex.innerHTML='<span id="dx-f">Finalidade: <select id="dx-fim" style="width:auto;padding:3px 6px">'+FINS.map(function(f){return '<option value="'+f+'">'+(f||'não informar')+'</option>'}).join('')+'</select></span><span id="dx-a">Data da ata: <input id="dx-ad" type="date" style="padding:3px 6px"></span>';
+ex.innerHTML='<span id="dx-f">Finalidade: <select id="dx-fim" style="width:auto;padding:3px 6px">'+FINS.map(function(f){return '<option value="'+f+'">'+(f||'não informar')+'</option>'}).join('')+'</select></span> <label id="dx-q" style="display:inline-flex;gap:5px;align-items:center;margin:0 0 0 10px"><input type="checkbox" id="dx-fr" style="width:auto;min-width:0"> Está frequentando as aulas</label><span id="dx-a">Data da ata: <input id="dx-ad" type="date" style="padding:3px 6px"></span>';
 $('#dx-fim').onchange=function(){DD.fim=this.value;K.folha()};
+$('#dx-fr').onchange=function(){if(DD.al){DD.frq=DD.frq||{};DD.frq[DD.al]=this.checked;K.folha()}};
 $('#dx-ad').onchange=function(){var a=alunoDe(DD.al);if(a){K.grava(a,'t_atad',fmtNasc(this.value));K.folha()}};
-K.MUDOU.push(function(a){var f=['dmat','dfreq','dconc'].indexOf(DD.doc)>=0,t=DD.doc==='ata'&&!!a;ex.hidden=!f&&!t;$('#dx-f').hidden=!f;$('#dx-a').hidden=!t;$('#dx-fim').value=DD.fim||'';
+K.MUDOU.push(function(a){var f=['dmat','dfreq','dconc'].indexOf(DD.doc)>=0,t=DD.doc==='ata'&&!!a,q=!!a&&a.id!=='_avulso'&&['dmat','dfreq','dbf'].indexOf(DD.doc)>=0&&momento(K.ctx(a))==='curso';ex.hidden=!f&&!t&&!q;$('#dx-q').style.display=q?'inline-flex':'none';if(q)$('#dx-fr').checked=freqta(K.ctx(a));$('#dx-f').hidden=!f;$('#dx-a').hidden=!t;$('#dx-fim').value=DD.fim||'';
   if(t){var m=String(K.val(K.ctx(a),'t_atad')).match(/^(\d\d)\/(\d\d)\/(\d{4})$/);$('#dx-ad').value=m?m[3]+'-'+m[2]+'-'+m[1]:''}});
 DD.doc='dmat';
 
