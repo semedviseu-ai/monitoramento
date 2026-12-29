@@ -2,6 +2,10 @@
 
 Toda conversa anota aqui ao terminar. Regras em `CLAUDE.md`.
 
+## 29/12/2026 11:26 · 2.74 · listas de sugestão no celular
+- As listas de sugestão (nome da escola, função, local, polo) não apareciam em alguns celulares. Agora, em tela de toque, quem mostra a lista é o próprio sistema; no computador continua a do navegador.
+- Arquivo novo `lista.js`, igual ao das pastas do repositório do portal. **Não desfazer.** O Apps Script não mudou.
+
 ## 29/12/2026 09:40 · 2.73 · escolas repetidas na relação da rede
 - Em "Matrícula e Censo da rede", login desativado e sem nenhum estudante no ano não aparece mais (`mrDesativada` em `index.html`). Eram os 10 logins desativados na unificação de 10/12/2026. Vale para a tela, a impressão, o Excel e a contagem de escolas.
 - **Não desfazer:** escola desativada que ainda tenha estudantes no ano continua aparecendo, para o total bater; escola ativa sem estudantes também continua.
