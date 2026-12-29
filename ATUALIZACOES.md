@@ -2,6 +2,12 @@
 
 Toda conversa anota aqui ao terminar. Regras em `CLAUDE.md`.
 
+## 29/12/2026 09:40 · 2.73 · escolas repetidas na relação da rede
+- Em "Matrícula e Censo da rede", login desativado e sem nenhum estudante no ano não aparece mais (`mrDesativada` em `index.html`). Eram os 10 logins desativados na unificação de 10/12/2026. Vale para a tela, a impressão, o Excel e a contagem de escolas.
+- **Não desfazer:** escola desativada que ainda tenha estudantes no ano continua aparecendo, para o total bater; escola ativa sem estudantes também continua.
+- INEP: Maria Nunes é a Olho d'Água (15097820, polo Vila Cardoso); Divina Providência de Curupaiti é 15097684; Antônio Rodrigues de Sousa é anexo da Iracema Lima (Outeiro), sem INEP.
+- O Apps Script não mudou.
+
 ## 28/12/2026 20:23 · 2.72 · documentos da Educação Infantil
 - Arquivo novo `docei.js`: declaração da situação escolar, ficha de identificação da criança e parecer descritivo, nos modelos da Coordenação de Educação Infantil. Só aparecem para a escola que tem turma de Educação Infantil (tipo `ei` em `documentos.js`).
 - **Não desfazer:** na declaração, os quadros que não valem saem com traço; as autorizações de imagem e de emergência não vêm marcadas (quem decide é a família).
