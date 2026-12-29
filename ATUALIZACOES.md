@@ -2,6 +2,13 @@
 
 Toda conversa anota aqui ao terminar. Regras em `CLAUDE.md`.
 
+## 29/12/2026 15:42 · 2.75 · revisão geral para a rede inteira usar
+- **Relógio errado não perde mais lançamento:** a central manda a hora (`agora`), e o sistema e os diários se acertam por ela (`acertaRelogio`, `Relogio`; diferença guardada em `semed_relogio`). `toca`, `tocaF` e as exclusões usam `depoisDe` (data sempre maior que a anterior).
+- **Menos peso na central:** digitando sem parar, vai no máximo um envio por minuto na Matrícula e um a cada 2 minutos nas outras abas (`SY.foi`); ao sair da tela, vai na hora. **Não desfazer:** com a rede inteira, o ritmo antigo travava a central.
+- **Diários** (EI e Ciclo 1.15.0, 4º/5º 1.11.0, 6º ao 9º 1.8.0, EJA 1ª/2ª 1.5.0, EJA 3ª/4ª 1.4.0): gravação enxuta no aparelho (`DB.fechar`/`DB.abrir`, cerca de um quarto do tamanho), duas janelas abertas se juntam (`DB.juntar`), nova tentativa sozinha e avisos claros. `sw.js` baixa a versão nova direto do site (`cache: 'reload'`). Diagnóstico do Ciclo 1.6.0.
+- **Apps Script (PENDENTE: Robson instala na noite de 29/12):** FilaDiarios, DiarioEI, DiarioCiclo, Diario45, Diario69, DiarioEJA, Seguranca, EscolaDiario, Desempenho e 3 trocas no Codigo.gs. Conferir com `conferirRevisao`. Os sites funcionam com a central antiga e com a nova.
+- **Não desfazer no Apps Script:** trava só com `getScriptLock` (a do documento não existe no app da Web); prazo da trava dentro do valor do cache; arquivo da turma aberto pelo ID guardado em `copia_drive`; turma com erro continua na fila.
+
 ## 29/12/2026 11:26 · 2.74 · listas de sugestão no celular
 - As listas de sugestão (nome da escola, função, local, polo) não apareciam em alguns celulares. Agora, em tela de toque, quem mostra a lista é o próprio sistema; no computador continua a do navegador.
 - Arquivo novo `lista.js`, igual ao das pastas do repositório do portal. **Não desfazer.** O Apps Script não mudou.
