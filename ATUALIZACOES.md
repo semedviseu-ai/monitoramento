@@ -2,6 +2,11 @@
 
 Toda conversa anota aqui ao terminar. Regras em `CLAUDE.md`.
 
+## 30/12/2026 · 2.79 · turma com mais de um ano sem o ano do estudante
+- **6º ao 9º não tem multisseriada (Robson, 30/12):** turma com mais de um ano é do **ensino modular**: o professor aplica os 4 bimestres corridos e cada estudante segue no próprio ano. `modular(t)`: o aviso diz "Turma do módulo" e o limite 15–25 das multisseriadas não se aplica.
+- 6º ao 9º do módulo sem o ano marcado voltou a usar as contas do 6º ao 9º (`ehFinais` olha os anos da turma). Antes ficava sem frequência e com os componentes trocados.
+- **Apps Script (PENDENTE):** `Codigo.gs` 2.47: `etapaPelaTurma_` descobre a etapa pelo nome da turma (e, na turma que mistura Ciclo e 4º/5º, por ter nota ou nível de escrita); a leitura da noite guarda o ano que a escola marcou (`anosJa` em `montar`). **Não desfazer:** as planilhas de 2026 do 4º/5º, 6º ao 9º e EJA não têm coluna de ano.
+
 ## 30/12/2026 00:20 · 2.78 · filtro por etapa conta só a etapa
 - No Painel da Rede, o filtro de etapa somava a escola inteira (Educação Infantil + Ciclo + ... passava de 33 mil). Agora `rdDaEtapa` usa só os números da etapa, e as etapas somadas dão o total da rede. **Não desfazer.**
 - Opção nova no filtro: "Sem ano informado" (estudantes de turma multisseriada sem o ano na planilha).
