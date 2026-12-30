@@ -2,6 +2,11 @@
 
 Toda conversa anota aqui ao terminar. Regras em `CLAUDE.md`.
 
+## 30/12/2026 · 2.82 · contatos do encontro
+- Arquivo novo `contatos.js`. Painel da Rede → Contatos das escolas → **Importar do encontro**: lê o arquivo do sistema de Formações (sem CPF), acha a escola pelo nome, mostra o que muda e grava depois da confirmação. Coordenação e secretaria são somadas pelo nome; direção e vice são trocadas.
+- Direção e coordenação ganhou e-mail, vice-direção e secretaria (coluna `outros` da aba ESCOLAS_DADOS).
+- **Apps Script (PENDENTE):** `Contatos.gs` 2.51. Sem ele, os campos novos ficam escondidos e a importação avisa. **Não desfazer:** nada de CPF nesta importação.
+
 ## 30/12/2026 · 2.81 (inclui a 2.80) · ensino modular e quem entra no meio do ano
 - Arquivo novo `modulo.js`: em **Editar turma** (6º ao 9º, de 2027 em diante) a escola cadastra os períodos do módulo, com datas, professor e um ou vários componentes. Fica na turma: `t.md=1` e `t.mod=[{i,f,p,c:[componentes]}]`.
 - **Não desfazer:** na turma do módulo o resultado final só sai com aulas e nota do 4º bimestre de TODOS os componentes previstos (`modFalta`, em `fechado`). Antes, o primeiro módulo lançado já deixava o estudante APROVADO. 2026 não muda.
