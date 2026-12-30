@@ -123,8 +123,8 @@ $('#mv-ok').addEventListener('click',function(){var id=$('#dlg-mv').dataset.id;s
 var rm=renderMatric;renderMatric=function(){rm.apply(this,arguments);try{quadro();atualiza()}catch(e){console.error(e)}};
 var sc=sincronizar;sincronizar=async function(){var r=await sc.apply(this,arguments);try{await envia()}catch(e){}return r};
 var ae=abrirEscola;abrirEscola=function(){var r=ae.apply(this,arguments);setTimeout(function(){if(S&&ESC)atualiza()},4000);return r};
-var rh=mvResumoHtml;mvResumoHtml=function(){var h=rh.apply(this,arguments);if(!S||!podeFichas())return h;var c=chegando().length,p=pedidos().length;if(!c&&!p)return h;
-  return h+'<div class="card" style="border-left:5px solid #1d6b3a"><b>🔁 Transferências</b> — '+[c?c+' estudante(s) para receber':'',p?p+' pedido(s) de outras escolas para responder':''].filter(Boolean).join(' · ')+'. <button class="btn sm" onclick="irTab(\'matric\');setTimeout(function(){var e=document.getElementById(\'tr-card\');if(e)e.scrollIntoView({behavior:\'smooth\'})},200)">Ver</button></div>'};
+/* contagem para a lista "Resolver primeiro" do Início (visual.js) */
+function conta(){return {c:chegando().length,p:pedidos().length}}
 if(S&&ESC)setTimeout(function(){atualiza()},4000);
-window.TRANSF={envia:envia,atualiza:atualiza,lista:lista,fila:fila};
+window.TRANSF={conta:conta,envia:envia,atualiza:atualiza,lista:lista,fila:fila};
 })();

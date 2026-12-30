@@ -1,20 +1,21 @@
-/* ═════════════ PAINEL DA REDE: quadros com seta (2.59) ═════════════
-   Todos os quadros abrem e fecham pelo título, como "Alertas da rede". Só "Escolas" começa aberto. */
+/* ═════════════ PAINEL DA REDE: um assunto por vez, em abas (2.76; antes eram quadros com seta) ═════════════
+   Cada quadro da seção vira uma aba. Quadro novo entra sozinho, com o título dele. */
 (function(){
 'use strict';
 var sec=$('#p-rede');if(!sec)return;
-function cartoes(){return [].filter.call(sec.children,function(c,i){return i&&c.classList.contains('card')&&!(c.firstElementChild&&c.firstElementChild.tagName==='DETAILS')})}
-function prepara(){cartoes().forEach(function(c){var h=c.querySelector('h2');if(!h)return;if(!c.classList.contains('seta')){c.classList.add('seta');if(!c.querySelector('#rd-tab'))c.classList.add('fechado')}
-  h.tabIndex=0;h.setAttribute('role','button');h.setAttribute('aria-expanded',String(!c.classList.contains('fechado')))})}
-function alterna(h){var c=h.closest('.card.seta');if(!c||c.parentNode!==sec||c.querySelector('h2')!==h)return;c.classList.toggle('fechado');h.setAttribute('aria-expanded',String(!c.classList.contains('fechado')))}
-sec.addEventListener('click',function(ev){var h=ev.target.closest('h2');if(h&&!ev.target.closest('a,button,select,input'))alterna(h)});
-sec.addEventListener('keydown',function(ev){if((ev.key==='Enter'||ev.key===' ')&&ev.target.tagName==='H2'){ev.preventDefault();alterna(ev.target)}});
-var st=document.createElement('style');st.textContent='#p-rede .card.seta h2{display:list-item;list-style:disclosure-open inside;cursor:pointer;font-size:16px;font-weight:700;color:var(--verde2);user-select:none}#p-rede .card.seta.fechado h2{list-style-type:disclosure-closed;margin:0!important}#p-rede .card.seta>.bar:first-child>h2{flex:1 1 auto}'+
-  '#p-rede .card.seta.fechado>:not(:first-child),#p-rede .card.seta.fechado>.bar:first-child>:not(h2),#p-rede .card.seta.fechado h2 .note{display:none!important}#p-rede .card.seta.fechado>.bar:first-child{margin:0}#p-rede .card.seta h2:focus-visible{outline:2px solid var(--verde2);outline-offset:3px;border-radius:4px}#p-rede .card summary{font-size:16px}#p-rede .card.seta,#p-rede .card{border-left-width:1px!important;border-left-color:var(--borda)!important}';
-document.head.appendChild(st);
-/* Escolas é o primeiro quadro, logo abaixo do resumo */
-var es=$('#rd-tab').closest('.card');sec.insertBefore(es,sec.children[1]);prepara();
+var NOME={'rd-ces':'Escolas','rd-dal':'Alertas','fr-card':'Baixa frequência','mv-rede':'Busca ativa','rd-dds':'Desempenho','rd-dne':'Níveis de escrita','mr-card':'Matrícula e Censo','ee-rede':'Educação Especial','lim-rede':'Limites das turmas','ct-rede':'Contatos'},ORD=Object.keys(NOME),ATIVA='rd-ces';
+var ab=$('#rd-abas');
+function cartoes(){return [].filter.call(sec.children,function(c){return c.classList.contains('card')&&c.id!=='rd-topo'}).sort(function(a,b){var x=ORD.indexOf(a.id),y=ORD.indexOf(b.id);return (x<0?99:x)-(y<0?99:y)})}
+function visivel(c){return !c.hidden&&c.style.display!=='none'}
+function nome(c){var h=c.querySelector('h2');return NOME[c.id]||(h?h.textContent.replace(/^[^A-Za-zÀ-ú]+/,'').trim():c.id)}
+function prepara(){var l=cartoes(),v=l.filter(visivel);l.forEach(function(c,i){if(!c.id)c.id='rd-q'+i});if(!v.length)return;
+  if(!v.some(function(c){return c.id===ATIVA}))ATIVA=v[0].id;
+  l.forEach(function(c){c.classList.add('aba');c.classList.toggle('fora',c.id!==ATIVA)});
+  var h=v.map(function(c){return '<button class="tab'+(c.id===ATIVA?' on':'')+'" data-q="'+c.id+'" aria-pressed="'+(c.id===ATIVA)+'">'+esc(nome(c))+'</button>'}).join('');if(ab.innerHTML!==h)ab.innerHTML=h}
+function abre(id){ATIVA=id;prepara()}
+ab.onclick=function(ev){var b=ev.target.closest('[data-q]');if(b){abre(b.dataset.q);var n=ab.querySelector('.on');if(n)n.focus()}};
 var rr=renderRede;renderRede=function(){var r=rr.apply(this,arguments);try{prepara()}catch(e){console.error(e)}return r};
-/* o Setor do Censo só vê três quadros: a matrícula já vem aberta */
-var oi=iniciar;iniciar=function(){oi.apply(this,arguments);cartoes().forEach(function(c){c.classList.toggle('fechado',!c.querySelector('#rd-tab'))});prepara();if(SESS&&SESS.perfil==='censo'){var m=$('#mr-card');if(m&&m.classList.contains('fechado'))alterna(m.querySelector('h2'))}};
+/* ao entrar, começa sempre por Escolas (o Setor do Censo, pela matrícula, o primeiro quadro que ele vê) */
+var oi=iniciar;iniciar=function(){ATIVA='rd-ces';oi.apply(this,arguments);prepara()};
+prepara();window.PAINEL={abre:abre};
 })();

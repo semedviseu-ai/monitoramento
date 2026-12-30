@@ -2,6 +2,14 @@
 
 Toda conversa anota aqui ao terminar. Regras em `CLAUDE.md`.
 
+## 29/12/2026 23:42 · 2.76 · visual novo (padrão único)
+- **Padrão das telas em `visual.css`** (cores, botões, quadros, tabelas, indicadores), carregado só para tela (`media="screen"`): nenhum documento impresso muda. Vermelho = problema; amarelo = falta fazer.
+- **Início:** lista única "Resolver primeiro" (`visual.js`, função `pendencias`), situação da escola, andamento por turma e dois gráficos leves em SVG. O aviso de entrada usa a mesma lista.
+- **Painel da Rede:** escolas, turmas e estudantes na primeira linha (`#rd-tot`); cada assunto virou uma aba (`painel.js`); quadro novo dentro de `#p-rede` vira aba sozinho. A tabela de escolas abre por "mais em risco"; "mostrar todas as colunas" traz as outras.
+- **Lançamentos:** barra de quanto falta, turma anterior e próxima, situação por extenso.
+- **Não desfazer:** cálculos, regras e sincronização não mudaram. Cor ou botão novo: usar as classes de `visual.css`, sem cor solta. Contagens para o Início: `FALTAS.semContato`, `TRANSF.conta`.
+- O Apps Script não mudou. A parte da 2.75 foi instalada e implantada por Robson em 29/12 à noite.
+
 ## 29/12/2026 15:42 · 2.75 · revisão geral para a rede inteira usar
 - **Relógio errado não perde mais lançamento:** a central manda a hora (`agora`), e o sistema e os diários se acertam por ela (`acertaRelogio`, `Relogio`; diferença guardada em `semed_relogio`). `toca`, `tocaF` e as exclusões usam `depoisDe` (data sempre maior que a anterior).
 - **Menos peso na central:** digitando sem parar, vai no máximo um envio por minuto na Matrícula e um a cada 2 minutos nas outras abas (`SY.foi`); ao sair da tela, vai na hora. **Não desfazer:** com a rede inteira, o ritmo antigo travava a central.

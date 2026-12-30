@@ -102,15 +102,14 @@ function folhas(l,q){var ct=q==='ct',pf=podeFichas(),pg=[],r=l.slice(),n=0,P1=ct
     (ct&&k===pg.length-1?'<p class="aj" style="text-align:right;margin-top:4mm">Viseu-PA, '+hojeL()+'.</p><div class="dass" style="margin-top:9mm"><div><span class="f" style="display:block;font-weight:700">'+esc(diretor())+'</span>Diretor(a) / Responsável pela escola</div><div><span class="f" style="display:block"></span>Recebido pelo Conselho Tutelar em ____/____/______</div></div>':'')+
     '<div class="drod">Folha '+(k+1)+' de '+pg.length+' · documento com dados pessoais de crianças e adolescentes: uso restrito</div></div>'}).join('')}
 
-/* ---------- aviso no Início ---------- */
-var ri=renderInicio;renderInicio=function(){ri.apply(this,arguments);try{var el=$('#in-alertas');if(!S||!el||!podeFichas())return;var l=todos().filter(function(x){return x.r.g!=='at'&&!acoes(x.a).length});if(!l.length)return;
-  el.insertAdjacentHTML('beforeend','<div class="card" style="border-left:5px solid #C0392B"><b>📉 Baixa frequência</b> — '+l.length+' estudante(s) com muitas faltas e sem contato com a família registrado. <button class="btn sm" id="ff-ir">Ver</button></div>');
-  $('#ff-ir').onclick=function(){FF={t:'',g:'',s:'n'};irTab('alertas');setTimeout(function(){cx.scrollIntoView({behavior:'smooth'})},200)}}catch(e){console.error(e)}};
+/* ---------- para o Início (visual.js) ---------- */
+function semContato(){return todos().filter(function(x){return x.r.g!=='at'&&!acoes(x.a).length}).length}
+function ir(){FF={t:'',g:'',s:'n'};irTab('alertas');setTimeout(function(){cx.scrollIntoView({behavior:'smooth'})},200)}
 
 var st=document.createElement('style');st.textContent=
 '.fd.ffc{padding:0 15mm}.ffu{height:148mm;padding:8mm 0 5mm;box-sizing:border-box;position:relative;font-size:11.5pt;line-height:1.45}.ffu+.ffu{border-top:.3mm dashed #777}.ffu h1{text-align:center;font-size:14pt;margin:4mm 0 3mm}.ffu p{margin:0 0 2.5mm}.ffu .j{text-align:justify}.ffu .dcab .d1{height:14mm}.ffu .dcab .d2{width:40mm}'+
 '.ffu .nt{font-size:10pt;line-height:1.35}.ffu .ffs{display:flex;justify-content:space-between;align-items:flex-end;margin-top:5mm}.ffu .ffs div{width:75mm;text-align:center;font-size:10pt}.ffu .ffs b{display:block;border-bottom:.25mm solid #000}.ffu .ffr{position:absolute;left:0;right:0;bottom:5mm;border:.25mm solid #000;padding:2mm;font-size:10pt;line-height:1.8}'+
 '.fd.fff .at td.w{white-space:normal;font-size:8.2pt;height:10mm}.fd.fff .at th{font-size:8.5pt}';
 document.head.appendChild(st);
-window.FALTAS={olha:olha,todos:todos,quadro:quadro,abrir:abrir,folhas:folhas,comunicados:comunicados,filtra:filtra};
+window.FALTAS={semContato:semContato,ir:ir,olha:olha,todos:todos,quadro:quadro,abrir:abrir,folhas:folhas,comunicados:comunicados,filtra:filtra};
 })();

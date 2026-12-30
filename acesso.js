@@ -39,7 +39,7 @@ $('#menu-conta').addEventListener('click',function(ev){var b=ev.target.closest('
 
 /* lembrete para quem ainda não tem e-mail */
 function marca(v){var o=lerJSON(KE,{});o[SESS.login]=v;gravaJSON(KE,o)}
-var bn=document.createElement('div');bn.id='em-av';bn.className='card';bn.hidden=true;bn.style.borderLeft='5px solid #1D4ED8';bn.innerHTML='<div class="bar" style="margin:0;gap:8px;flex-wrap:wrap"><span>✉️ <b>Cadastre um e-mail</b> para recuperar a senha sozinho(a), se um dia esquecer.</span><span class="sp"></span><button class="btn sm" id="em-dep">Agora não</button><button class="btn sm pri" id="em-cad">Cadastrar</button></div>';
+var bn=document.createElement('div');bn.id='em-av';bn.className='card';bn.hidden=true;bn.style.borderLeft='5px solid #1D4ED8';bn.innerHTML='<div class="bar" style="margin:0;gap:8px;flex-wrap:wrap"><span><b>Cadastre um e-mail</b> para recuperar a senha sozinho(a), se um dia esquecer.</span><span class="sp"></span><button class="btn sm" id="em-dep">Agora não</button><button class="btn sm pri" id="em-cad">Cadastrar</button></div>';
 var p0=document.querySelector('.panel');p0.parentNode.insertBefore(bn,p0);
 function aviso_(v){bn.hidden=!v}
 $('#em-cad').onclick=abre;$('#em-dep').onclick=function(){var o=lerJSON(KD,{});o[SESS.login]=Date.now();gravaJSON(KD,o);aviso_(false)};
