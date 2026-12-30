@@ -5,7 +5,7 @@ Toda conversa anota aqui ao terminar. Regras em `CLAUDE.md`.
 ## 30/12/2026 00:20 · 2.78 · filtro por etapa conta só a etapa
 - No Painel da Rede, o filtro de etapa somava a escola inteira (Educação Infantil + Ciclo + ... passava de 33 mil). Agora `rdDaEtapa` usa só os números da etapa, e as etapas somadas dão o total da rede. **Não desfazer.**
 - Opção nova no filtro: "Sem ano informado" (estudantes de turma multisseriada sem o ano na planilha).
-- **Apps Script (PENDENTE):** `Codigo.gs` com `VERSAO_CENTRAL` 2.46 (`grupoEtapa_` e `e.pe` em `painelCalcula_`). Sem ele, turmas, frequência e transferidos por etapa aparecem com traço.
+- **Apps Script (implantado por Robson em 30/12, conferido na planilha):** `Codigo.gs` com `VERSAO_CENTRAL` 2.46 (`grupoEtapa_` e `e.pe` em `painelCalcula_`). Sem ele, turmas, frequência e transferidos por etapa aparecem com traço.
 - Diários (EI e Ciclo 1.16.0, 4º/5º 1.12.0, 6º ao 9º 1.9.0, EJA 1.6.0 e 1.5.0, Diagnóstico 1.6.1): nome Escola em Dia e frequência do mês sem rolar para o lado no celular.
 
 ## 29/12/2026 23:51 · 2.77 · nome novo: Escola em Dia
