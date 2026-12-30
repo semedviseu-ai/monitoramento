@@ -95,3 +95,7 @@ table.t .baixo,.t td.vm{color:var(--verm)!important}
   #la-topo .params>label,#la-topo .params>label select{width:100%}#la-topo .seg{display:flex;width:100%;overflow-x:auto}#la-topo .seg button{flex:1 0 auto;padding:10px 8px}
   #la-tab td.nm{min-width:136px;max-width:136px;white-space:normal;line-height:1.2;font-size:13px}
 }
+/* turma do módulo (6º ao 9º) */
+.md-on{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.md-on input{width:auto;min-width:0}
+.md-per{border-top:1px solid var(--borda);margin-top:10px;padding-top:10px}.md-per .anos-sel{margin-top:8px}.md-av{margin:0 0 8px}
+.md-nc{margin-top:10px}.md-nc summary{cursor:pointer;font-weight:600}

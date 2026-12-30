@@ -2,6 +2,15 @@
 
 Toda conversa anota aqui ao terminar. Regras em `CLAUDE.md`.
 
+## 30/12/2026 · 2.81 (inclui a 2.80) · ensino modular e quem entra no meio do ano
+- Arquivo novo `modulo.js`: em **Editar turma** (6º ao 9º, de 2027 em diante) a escola cadastra os períodos do módulo, com datas, professor e um ou vários componentes. Fica na turma: `t.md=1` e `t.mod=[{i,f,p,c:[componentes]}]`.
+- **Não desfazer:** na turma do módulo o resultado final só sai com aulas e nota do 4º bimestre de TODOS os componentes previstos (`modFalta`, em `fechado`). Antes, o primeiro módulo lançado já deixava o estudante APROVADO. 2026 não muda.
+- Só cobra lançamento de período terminado; a turma do módulo não mede o bimestre em andamento da escola (`semMod`, em `visual.js`).
+- O aviso de entrada não abre mais por cima de outra janela.
+- **Regra (Robson, 30/12):** quem chega no meio do ano traz a ficha individual com as notas anteriores; sem nota, a escola aplica avaliação para recompor. Por isso todo estudante termina com 4 bimestres: de 2027 em diante o resultado espera (`notaAntFalta`, em `fechado`), o Início lista quem falta (`FECHA.semNota`) e o mapa mostra FALTA NOTA em vez de reprovar com zero. Em 2026 o resultado do sistema não muda; no mapa, FALTA NOTA só entra no lugar de reprovação.
+- **6º ao 9º, de 2027 em diante (Robson, 30/12):** o resultado espera os 11 componentes (`fin27`), e não só o primeiro que lançar o 4º bimestre. O que a turma não teve no ano é marcado em Editar turma (`t.nc`).
+- **Apps Script:** `Codigo.gs` 2.48 e `Diario69.gs` (`modPeriodo69_`, `calMod69_`: reparte o período do módulo em 4 e manda essas datas ao diário do componente; o diário não muda) implantados em 30/12, conforme o Robson. **PENDENTE:** `Codigo.gs` 2.50, com `notaAntFalta` e `fin27`.
+
 ## 30/12/2026 · 2.79 · turma com mais de um ano sem o ano do estudante
 - **6º ao 9º não tem multisseriada (Robson, 30/12):** turma com mais de um ano é do **ensino modular**: o professor aplica os 4 bimestres corridos e cada estudante segue no próprio ano. `modular(t)`: o aviso diz "Turma do módulo" e o limite 15–25 das multisseriadas não se aplica.
 - 6º ao 9º do módulo sem o ano marcado voltou a usar as contas do 6º ao 9º (`ehFinais` olha os anos da turma). Antes ficava sem frequência e com os componentes trocados.

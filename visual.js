@@ -5,8 +5,9 @@
 function pct(v){return Math.round(v*100)+'%'}
 function plural(n,s){return n+' '+s+(n===1?'':'s')}
 /* bimestre em andamento = o último que já tem lançamento */
-function bimAgora(ts){for(var b=3;b>0;b--){var s=0,n=0;ts.forEach(function(t){var p=progresso(t,'b'+(b+1));if(p!=null){s+=p;n++}});if(n&&s/n>=.03)return b}return 0}
-function media(ts,b){var s=0,n=0;ts.forEach(function(t){var p=progresso(t,'b'+(b+1)),q;if(p==null)return;q=alunosDa(t.id).filter(function(a){return !inativo(a,b)}).length;s+=p*q;n+=q});return n?s/n:0}
+function semMod(ts){var l=ts.filter(function(t){return !modVale(t)});return l.length?l:ts} /* turma do módulo dá os 4 bimestres de uma vez: não mede o andamento da escola */
+function bimAgora(ts){ts=semMod(ts);for(var b=3;b>0;b--){var s=0,n=0;ts.forEach(function(t){var p=progresso(t,'b'+(b+1));if(p!=null){s+=p;n++}});if(n&&s/n>=.03)return b}return 0}
+function media(ts,b){ts=semMod(ts);var s=0,n=0;ts.forEach(function(t){var p=progresso(t,'b'+(b+1)),q;if(p==null)return;q=alunosDa(t.id).filter(function(a){return !inativo(a,b)}).length;s+=p*q;n+=q});return n?s/n:0}
 function vaiPara(id){return function(){irTab('alertas');setTimeout(function(){var e=document.getElementById(id);if(e)e.scrollIntoView({behavior:'smooth'})},200)}}
 function verAlertas(tipo,turma){return function(){irTab('alertas');$('#al-turma').innerHTML=opTurmas('',true);$('#al-turma').value=turma||'';$('#al-tipo').value=tipo||'';renderAlertas()}}
 
@@ -15,6 +16,8 @@ function pendencias(R){
   var l=[],p=function(n,t,s,b,f,v){if(n)l.push({n:n,t:t,s:s,b:b,f:f,v:v})},est=function(x){return Object.keys(x.reduce(function(o,y){o[y.a.id]=1;return o},{})).length},pf=podeFichas();
   if(pf&&window.TRANSF&&TRANSF.conta){var c=TRANSF.conta(),mt=function(){irTab('matric');setTimeout(function(){var e=$('#tr-card');if(e)e.scrollIntoView({behavior:'smooth'})},200)};
     p(c.c,'Estudantes para receber','transferência vinda de outra escola da rede','Receber',mt);p(c.p,'Pedidos de transferência','outra escola espera a sua resposta','Responder',mt)}
+  if(window.MODULO){var mo=MODULO.atrasos();p(mo.length,mo.length===1?'Módulo terminado sem lançamento':'Módulos terminados sem lançamento',mo.slice(0,3).map(function(x){return esc(COMPF[x.c])+' ('+esc(x.t.nome)+')'}).join(', ')+(mo.length>3?' e mais '+(mo.length-3):''),'Lançar',function(){MODULO.vai(mo[0])})}
+  var na=window.FECHA?FECHA.semNota():[];p(na.length,'Sem nota de bimestre anterior','use a ficha individual ou aplique avaliação para recompor','Ver lista',FECHA.abreSemNota);
   p(R.q.risco,'Em risco de reprovação','por nota ou por faltas, em '+plural(R.pt.filter(function(x){return x.r}).length,'turma'),'Ver lista',verAlertas('risco'),1);
   if(pf&&window.FALTAS&&FALTAS.semContato)p(FALTAS.semContato(),'Muitas faltas, sem contato com a família','falta registrar a conversa com o responsável','Registrar',FALTAS.ir,1);
   else p(R.q.freq,'Frequência baixa','abaixo do mínimo em algum bimestre','Ver lista',verAlertas('freq'),1);
@@ -31,6 +34,7 @@ renderAlertasInicio=function(){var el=$('#in-alertas');if(!turmasOrd().length){e
   var R=resumoAlertas(),tb=$('.tab[data-tab="alertas"]');lista(el,pendencias(R));
   if(tb)tb.textContent='Alertas'+(R.l.length?' ('+R.l.length+')':'');setTimeout(avisoAlertasEntrada,300);return R};
 avisoAlertasEntrada=function(){if(!SESS||SESS.perfil!=='escola'||!ESC||AVISOU_AL[ESC.codigo]||!S||!turmasOrd().length)return;
+  if(document.querySelector('dialog[open]'))return; /* não abre por cima de outra janela */
   AVISOU_AL[ESC.codigo]=1;var l=pendencias(resumoAlertas());if(!l.length)return;
   var d=$('#dlg-alr'),fecha=function(){d.close()};$('#dal-corpo').className='pend';lista($('#dal-corpo'),l,fecha);
   $('#dal-x').onclick=fecha;$('#dal-ver').onclick=function(){fecha();irTab('alertas')};d.showModal()};
@@ -63,12 +67,12 @@ desenhaInicio=function(ts,q){ /* chamada pelo renderInicio, com os totais que el
   $('#in-gf').innerHTML=grafFreq([0,1,2,3].map(function(i){var s=0,n=0;ts.forEach(function(t){alunosDa(t.id).forEach(function(a){if(inativo(a,i))return;var f=freqBim(a,i);if(f!=null){s+=f;n++}})});return n?s/n:null}),lim);
   grafNiveis()};
 $('#in-sit').addEventListener('click',function(ev){if(ev.target.closest('[data-in=nota]'))verAlertas('nota')()});
-$('#in-cont').onclick=function(){var ts=turmasOrd(),k='b'+((CONT||0)+1),t=ts.filter(function(x){var p=progresso(x,k);return p!=null&&p<1})[0]||ts[0];if(!t)return;S.ui.turma=t.id;S.ui.etapa=k;salvar(true);irTab('lanc')};
+$('#in-cont').onclick=function(){var ts=semMod(turmasOrd()),k='b'+((CONT||0)+1),t=ts.filter(function(x){var p=progresso(x,k);return p!=null&&p<1})[0]||ts[0];if(!t)return;S.ui.turma=t.id;S.ui.etapa=k;salvar(true);irTab('lanc')};
 /* clique no número de alertas da turma abre a lista dela; no resto da linha, os lançamentos */
 $('#in-tab').addEventListener('click',function(ev){var b=ev.target.closest('[data-alt]');if(b){ev.stopImmediatePropagation();verAlertas(b.dataset.alt,b.closest('tr').dataset.t)()}},true);
 
 /* ---------- Lançamentos: quanto falta e troca de turma ---------- */
-function andamento(){var e=S&&etapa(),t=S&&turmaDe(S.ui.turma),box=$('#la-prog');if(!t||!e||e.r||!alunosDa(t.id).length){box.hidden=true;return}
+function andamento(){if(window.MODULO)MODULO.aviso();var e=S&&etapa(),t=S&&turmaDe(S.ui.turma),box=$('#la-prog');if(!t||!e||e.r||!alunosDa(t.id).length){box.hidden=true;return}
   var i=e.b,at=alunosDa(t.id).filter(function(a){return !inativo(a,i)}),ok=at.filter(function(a){
     var f=ehFinais(a)?a.pc[i].some(function(v){return v!=null}):a.p[i]!=null,n=ehInfA(a)?true:ehCiclo(a)?a.ne[i]!=null:a.n[e.k].some(function(v){return v!=null});return f&&n}).length;
   box.hidden=!at.length;box.innerHTML='<p><b>'+ok+' de '+at.length+' estudantes lançados</b><span class="note">'+(ok<at.length?'falta'+(at.length-ok>1?'m ':' ')+(at.length-ok):'completo')+'</span></p><div class="barra"><i style="width:'+(at.length?ok/at.length*100:0)+'%"></i></div>'}
