@@ -1,7 +1,7 @@
 {
-  "name": "Monitoramento Escolar – SEMED Viseu",
-  "short_name": "Monitoramento",
-  "description": "Monitoramento Escolar da rede municipal de Viseu/PA – escolas e técnicos da SEMED",
+  "name": "Escola em Dia – SEMED Viseu",
+  "short_name": "Escola em Dia",
+  "description": "Gestão escolar da rede municipal de Viseu/PA – escolas e técnicos da SEMED",
   "lang": "pt-BR",
   "start_url": "./index.html",
   "scope": "./",

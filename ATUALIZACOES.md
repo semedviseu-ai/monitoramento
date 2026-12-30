@@ -2,6 +2,12 @@
 
 Toda conversa anota aqui ao terminar. Regras em `CLAUDE.md`.
 
+## 29/12/2026 23:51 · 2.77 · nome novo: Escola em Dia
+- O Monitoramento Escolar passa a se chamar **Escola em Dia**, com a linha "Gestão Escolar da SEMED Viseu": cabeçalho, entrada, título, aplicativo instalado, manual, relatórios e rodapé das declarações.
+- **Não mudar:** o endereço (`/monitoramento/`), o nome do repositório, as chaves `semed_*` guardadas no aparelho, o formato `monit45-backup` e a origem "Monitoramento 2026" (são as planilhas). Trocar qualquer um faz a escola perder acesso ou dados.
+- **Falta (nome antigo ainda aparece):** diários, página com a lista dos sistemas e menu da planilha central.
+- O Apps Script não mudou.
+
 ## 29/12/2026 23:42 · 2.76 · visual novo (padrão único)
 - **Padrão das telas em `visual.css`** (cores, botões, quadros, tabelas, indicadores), carregado só para tela (`media="screen"`): nenhum documento impresso muda. Vermelho = problema; amarelo = falta fazer.
 - **Início:** lista única "Resolver primeiro" (`visual.js`, função `pendencias`), situação da escola, andamento por turma e dois gráficos leves em SVG. O aviso de entrada usa a mesma lista.

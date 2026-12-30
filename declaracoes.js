@@ -66,7 +66,7 @@ function linEsc(){return '<div class="desc"><b>'+esc(ESC.nome||'')+'</b><span>IN
 function assina(x,l){return '<div class="dass">'+l.map(function(q){return '<div>'+F(x,q[0],'display:block;border:0;text-align:center;font-weight:700')+q[1]+'</div>'}).join('')+'</div>'}
 function decl(tit,meio){return function(x){var rod=x.cod?'ID do estudante: '+esc(x.cod)+' &nbsp;·&nbsp; ':'';
   return K.pg('portrait','dec','<img class="wm" src="'+DOC_BRASAO+'">'+cab()+linEsc()+'<h1>'+tit+'</h1><div class="dc b dt" contenteditable="plaintext-only" data-k="v_txt">'+negrito(K.val(x,'v_txt'))+'</div>'+(meio?meio(x):'')+
-    '<p class="ddt">Viseu-PA, '+F(x,'v_data','min-width:50mm')+'.</p>'+assina(x,[['e_dirn','Diretor(a) / Responsável pela escola'],['e_secn','Secretário(a) Escolar']])+'<div class="drod">'+rod+'Emitida pelo Monitoramento Escolar – SEMED Viseu em '+fmtNasc(hojeISO())+'. Válida com assinatura e carimbo da escola.</div>')}}
+    '<p class="ddt">Viseu-PA, '+F(x,'v_data','min-width:50mm')+'.</p>'+assina(x,[['e_dirn','Diretor(a) / Responsável pela escola'],['e_secn','Secretário(a) Escolar']])+'<div class="drod">'+rod+'Emitida pelo sistema Escola em Dia – SEMED Viseu em '+fmtNasc(hojeISO())+'. Válida com assinatura e carimbo da escola.</div>')}}
 M.dmat=decl('DECLARAÇÃO DE MATRÍCULA');M.dtransf=decl('DECLARAÇÃO DE TRANSFERÊNCIA');M.dconc=decl('DECLARAÇÃO DE CONCLUSÃO');M.dvaga=decl('DECLARAÇÃO DE VAGA');
 function tabFreq(x){var B=bims(x),P=0,T=0,un=ehFinais(x.a)?'Horas-aula registradas':'Dias letivos registrados';B.forEach(function(b){P+=b.p||0;T+=b.f||0});
   var tr=function(r,p,f,q){return '<tr><th>'+r+'</th><td>'+(p==null&&f==null?'–':(p||0)+(f||0))+'</td><td>'+(p==null?'–':p)+'</td><td>'+(f==null?'–':f)+'</td><td>'+(q==null?'–':f1(q)+'%')+'</td></tr>'};
