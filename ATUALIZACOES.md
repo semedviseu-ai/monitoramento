@@ -2,6 +2,9 @@
 
 Toda conversa anota aqui ao terminar. Regras em `CLAUDE.md`.
 
+## 31/12/2026 21:00 · 2.92 · Manual com Calendário e Horários
+- Só texto: o Manual ganhou as partes **Calendário escolar** e **Horários das turmas**. A apresentação aos gestores também recebeu um slide de cada.
+
 ## 31/12/2026 20:50 · 2.91 · Grade de horários
 - Arquivo novo `horarios.js`: aba **Horários**, só para a escola e o administrador. A escola toca no componente e depois nos quadrinhos; define o próprio horário das aulas (por turno ou por turma); imprime por turma, por professor ou da escola toda.
 - O professor vem do que já está na turma (`professores.js`). Trocar na grade NÃO muda os diários nem os códigos.
