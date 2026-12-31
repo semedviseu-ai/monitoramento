@@ -2,6 +2,11 @@
 
 Toda conversa anota aqui ao terminar. Regras em `CLAUDE.md`.
 
+## 30/12/2026 23:50 · 2.85 · Painel da Rede: todo quadro abre embaixo das abas
+- Busca ativa e Contatos abriam em cima dos números, porque os quadros eram criados antes da barra de abas. `prepara()`, em `painel.js`, põe todos embaixo dela. **Não desfazer.**
+- Quadro que ainda tem seta (Contatos) já vem aberto ao clicar na aba. O Apps Script não mudou.
+- Registro: `DiagnosticoCiclo.gs` e `Diagnostico45.gs` (contagem leve) implantados em 30/12 à noite, conforme o Robson; `Codigo.gs` 2.50 e `Contatos.gs` 2.51 conferidos na planilha.
+
 ## 30/12/2026 23:40 · Diagnóstico do Ciclo 1.6.2 · abre mais rápido (este site não mudou)
 - A contagem de estudantes lia a ficha inteira (coluna json) da rede toda. Agora `diagContagem_`, em `DiagnosticoCiclo.gs`, lê só as colunas necessárias, e o `Diagnostico45.gs` usa a mesma. **Não desfazer.**
 - O resultado fica guardado em pedaços (`diagCache_`) por até 30 minutos, ou enquanto nada for gravado na central.
