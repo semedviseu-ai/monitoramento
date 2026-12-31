@@ -2,6 +2,12 @@
 
 Toda conversa anota aqui ao terminar. Regras em `CLAUDE.md`.
 
+## 31/12/2026 14:07 · 2.87 · Rede fraca: reconecta sozinho e o Guardar escolas não desiste
+- Relato do Robson no celular: "entrou sem internet" com a internet ligada, e o Guardar escolas parou em 40 de 133. Os pedidos chegavam à central, mas a resposta se perdia no caminho.
+- **Entrar:** tenta até 3 vezes antes do modo sem internet. Nesse modo, o arquivo novo `reconecta.js` tenta sozinho até conectar. A senha fica só na memória da página, nunca gravada (**não mudar**). Depois de recarregar, tocar no aviso pede só a senha.
+- **Guardar escolas:** se a resposta se perde, pede de novo em pacotes menores (até 3 escolas). Se a conexão cair de vez, mostra "Continuar (40 de 133)" e segue sozinho de onde parou, com a tela aberta.
+- Não precisa mexer no Apps Script.
+
 ## 31/12/2026 00:26 · 2.86 · Setor de Censo consulta a escola e só altera com o código dela
 - Arquivo novo `censoescola.js`. No Censo da rede, clicar no nome da escola abre **Prestação de contas**: matrícula inicial e final (por turma e nominal), estatística inicial e final e mapas de resultado, mais Lançamentos e Resultados, tudo só consulta.
 - **Decisão do Robson (31/12):** o Censo só altera com a anuência da escola. O acesso principal da escola gera um código de 6 números (menu do nome ou Matrícula → **Liberar para o Censo**), que vale até 23:59 do dia. Cada alteração fica com o nome da pessoa e "Setor de Censo". **Não desfazer:** sem código, a central não grava nada do perfil `censo`; a equipe da secretaria não gera código.
