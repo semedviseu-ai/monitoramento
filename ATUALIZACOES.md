@@ -2,6 +2,12 @@
 
 Toda conversa anota aqui ao terminar. Regras em `CLAUDE.md`.
 
+## 30/12/2026 · 2.84 · professores por componente e envio dos códigos pela escola
+- Arquivo novo `professores.js`. **Decisão do Robson:** quem manda os códigos dos diários é a escola, pelo WhatsApp dela, uma mensagem por professor com todos os links dele. Em Matrícula → Códigos dos diários → **Enviar aos professores**.
+- Guardado na própria turma, sem mudar a central: `t.prof`/`t.tel` = professor da turma ou regente; `t.pr = {vaga:{n,t}}` = Ed. Física e componentes; `t.env = {código:data}` = mensagem aberta. **Não desfazer:** `t.pr` só de 2027 em diante (a leitura da noite refaz as turmas de 2026).
+- Se o diário já enviado muda de professor, o sistema oferece trocar o código, para o antigo parar de funcionar.
+- O Apps Script não mudou.
+
 ## 30/12/2026 23:20 · 2.83 · direção ou responsável escolar
 - **Regra (Robson, 30/12):** nem toda escola tem vice-direção, e algumas são dirigidas por **responsável escolar**. O campo principal de Direção e coordenação vale para os dois; o vice é opcional e nunca vira pendência. **Não desfazer.**
 - Só mudaram os nomes na tela, no Excel e na impressão. O Apps Script não mudou (`Contatos.gs` 2.51).
