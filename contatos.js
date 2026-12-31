@@ -4,14 +4,14 @@
       escola por escola o que muda e só grava depois da confirmação. Não recebe CPF. */
 (function(){
 'use strict';
-var FN={dir:'Direção',vice:'Vice-direção',coord:'Coordenação',sec:'Secretaria'},NOVA=false;
+var FN={dir:'Direção ou responsável',vice:'Vice-direção',coord:'Coordenação',sec:'Secretaria'},NOVA=false;
 function pess(x,cls){return '<div class="params '+cls+'" style="margin:0 0 4px"><label>Nome<input class="k-n" style="min-width:240px" value="'+esc(x&&x.n||'')+'"></label><label>Contato / WhatsApp<input class="k-t" value="'+esc(x&&x.t||'')+'"></label><label>E-mail<input class="k-e" type="email" value="'+esc(x&&x.e||'')+'"></label></div>'}
 function le(w){return {n:w.querySelector('.k-n').value.trim(),t:w.querySelector('.k-t').value.trim(),e:w.querySelector('.k-e').value.trim()}}
 
 /* ---------- janela da escola ---------- */
 $('#dlg-desc').style.maxWidth='760px';
 $('#de-dtel').closest('.params').insertAdjacentHTML('beforeend','<label id="de-lem" hidden>E-mail<input id="de-dem" type="email"></label>');
-$('#de-msg').insertAdjacentHTML('beforebegin','<div id="de-out" hidden><div class="note" style="margin:10px 0 4px"><b>Vice-direção</b> (se houver)</div><div id="de-vice"></div><div class="note" style="margin:10px 0 4px"><b>Secretaria da escola</b></div><div id="de-sec"></div><button type="button" class="btn sm" id="de-smais">+ pessoa da secretaria</button></div>');
+$('#de-msg').insertAdjacentHTML('beforebegin','<div id="de-out" hidden><div class="note" style="margin:10px 0 4px"><b>Vice-direção</b> (só se a escola tiver)</div><div id="de-vice"></div><div class="note" style="margin:10px 0 4px"><b>Secretaria da escola</b></div><div id="de-sec"></div><button type="button" class="btn sm" id="de-smais">+ pessoa da secretaria</button></div>');
 $('#de-smais').onclick=function(){$('#de-sec').insertAdjacentHTML('beforeend',pess(null,'k-s'))};
 var linhaAnt=window.deLinha;window.deLinha=function(c){linhaAnt(c);var w=$('#de-coords').lastElementChild;w.insertAdjacentHTML('beforeend','<label class="de-lce"'+(NOVA?'':' hidden')+'>E-mail<input class="de-e" type="email" value="'+esc(c&&c.e||'')+'"></label>')};
 $('#de-mais').onclick=function(){window.deLinha(null)};

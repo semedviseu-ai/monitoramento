@@ -2,6 +2,10 @@
 
 Toda conversa anota aqui ao terminar. Regras em `CLAUDE.md`.
 
+## 30/12/2026 23:20 · 2.83 · direção ou responsável escolar
+- **Regra (Robson, 30/12):** nem toda escola tem vice-direção, e algumas são dirigidas por **responsável escolar**. O campo principal de Direção e coordenação vale para os dois; o vice é opcional e nunca vira pendência. **Não desfazer.**
+- Só mudaram os nomes na tela, no Excel e na impressão. O Apps Script não mudou (`Contatos.gs` 2.51).
+
 ## 30/12/2026 23:10 · Registro: Apps Script implantado
 - `Codigo.gs` 2.50, `Diario69.gs` e `Contatos.gs` 2.51 implantados em 30/12 à noite, conforme o Robson. Os avisos de PENDENTE da 2.79, 2.81 e 2.82, abaixo, estão resolvidos. O `Codigo.gs` colado foi conferido; o `Contatos.gs` ainda não. O site não mudou (2.82).
 
