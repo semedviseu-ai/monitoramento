@@ -2,6 +2,14 @@
 
 Toda conversa anota aqui ao terminar. Regras em `CLAUDE.md`.
 
+## 31/12/2026 17:25 · 2.88 · Calendário escolar da rede, com as datas próprias da escola
+- Arquivo novo `calendario.js`: aba **Calendário** para todos os perfis. O administrador altera em rascunho (guardado só no aparelho dele) e toca em **Publicar para a rede**; os outros só consultam e imprimem (A4, com segunda folha se um mês tiver datas demais).
+- **Decisão do Robson (31/12):** a escola pode acrescentar datas, só para o planejamento dela. Ficam no registro da escola (`edoc_cal_…`) e NÃO mudam a rede, os diários nem a contagem oficial. **Não desfazer.**
+- As datas ficam na aba `DIARIO_CALENDARIO` da central, a mesma que os diários já liam. Ordem que vale: sábado letivo da rede, depois dia sem aula, feriado e fim de semana. Os feriados do `calendario.js` são os mesmos dos diários: se mudar um, mudar todos.
+- **Seis diários** (EI 1.17.0, Ciclo 1.17.0, 4º/5º 1.13.0, 6º ao 9º 1.10.0, EJA 1.7.0, EJA 3ª/4ª 1.6.0): aceitam o sábado letivo publicado pela SEMED (`letivosRede`).
+- **Apps Script (PENDENTE):** `Calendario.gs` (novo), `Codigo.gs` 2.53, `DiarioEI.gs` e `Diario69.gs`. O site funciona com a central antiga; a aba avisa que falta atualizar.
+- **ATENÇÃO:** as datas de 2027 na central são de exemplo até a SEMED publicar as definitivas.
+
 ## 31/12/2026 14:07 · 2.87 · Rede fraca: reconecta sozinho e o Guardar escolas não desiste
 - Relato do Robson no celular: "entrou sem internet" com a internet ligada, e o Guardar escolas parou em 40 de 133. Os pedidos chegavam à central, mas a resposta se perdia no caminho.
 - **Entrar:** tenta até 3 vezes antes do modo sem internet. Nesse modo, o arquivo novo `reconecta.js` tenta sozinho até conectar. A senha fica só na memória da página, nunca gravada (**não mudar**). Depois de recarregar, tocar no aviso pede só a senha.

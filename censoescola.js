@@ -30,9 +30,9 @@ var st=document.createElement('style');st.textContent='#mr-body [data-ce]{cursor
   '#p-conta .ab{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}#p-conta tr[data-tu]{cursor:pointer}#p-conta tr.sel td{background:#eef6f0}'+
   '#lib-faixa{position:sticky;top:0;z-index:60;background:#F2C200;color:#0C2416;padding:8px 18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:14px}#lib-faixa span{flex:1;min-width:220px}'+
   '#lb-cod{font:800 40px/1.2 ui-monospace,Consolas,monospace;letter-spacing:8px;text-align:center;margin:10px 0}@media print{#lib-faixa{display:none!important}}';document.head.appendChild(st);
-function abas(){if(!censo()){tb.hidden=true;return}[].forEach.call(document.querySelectorAll('.tabs .tab'),function(b){b.hidden=!(b.dataset.tab==='rede'||(ESC&&['conta','lanc','result'].indexOf(b.dataset.tab)>=0))})}
+function abas(){if(!censo()){tb.hidden=true;return}[].forEach.call(document.querySelectorAll('.tabs .tab'),function(b){b.hidden=!(b.dataset.tab==='rede'||b.dataset.tab==='cal'||(ESC&&['conta','lanc','result'].indexOf(b.dataset.tab)>=0))})}
 var pc=perfilCenso;perfilCenso=function(){pc.apply(this,arguments);abas()};
-var ir=irTab;irTab=function(t){if(censo()&&['rede','conta','lanc','result'].indexOf(t)<0)t=ESC?'conta':'rede';if(t==='conta'&&(!censo()||!S))t=censo()?'rede':'inicio';ir.call(this,t);if(censo()){abas();if(t==='conta')tela()}};
+var ir=irTab;irTab=function(t){if(censo()&&['rede','cal','conta','lanc','result'].indexOf(t)<0)t=ESC?'conta':'rede';if(t==='conta'&&(!censo()||!S))t=censo()?'rede':'inicio';ir.call(this,t);if(censo()){abas();if(t==='conta')tela()}};
 
 /* ---------- abrir a escola a partir do Censo da rede ---------- */
 var ne=mrNomeEsc;mrNomeEsc=function(e){return censo()&&e.c?'<span data-ce="'+esc(e.c)+'" tabindex="0" role="button" title="Abrir a prestação de contas desta escola">'+ne(e)+'</span>':ne(e)};
