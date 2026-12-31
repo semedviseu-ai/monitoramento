@@ -2,6 +2,12 @@
 
 Toda conversa anota aqui ao terminar. Regras em `CLAUDE.md`.
 
+## 30/12/2026 23:40 · Diagnóstico do Ciclo 1.6.2 · abre mais rápido (este site não mudou)
+- A contagem de estudantes lia a ficha inteira (coluna json) da rede toda. Agora `diagContagem_`, em `DiagnosticoCiclo.gs`, lê só as colunas necessárias, e o `Diagnostico45.gs` usa a mesma. **Não desfazer.**
+- O resultado fica guardado em pedaços (`diagCache_`) por até 30 minutos, ou enquanto nada for gravado na central.
+- Entrada e números vêm num pedido só (`comPainel`); a entrada guardada dispensa o primeiro pedido.
+- **Apps Script (PENDENTE):** `DiagnosticoCiclo.gs` e `Diagnostico45.gs`, colados juntos. O aplicativo funciona com a central antiga e com a nova.
+
 ## 30/12/2026 · 2.84 · professores por componente e envio dos códigos pela escola
 - Arquivo novo `professores.js`. **Decisão do Robson:** quem manda os códigos dos diários é a escola, pelo WhatsApp dela, uma mensagem por professor com todos os links dele. Em Matrícula → Códigos dos diários → **Enviar aos professores**.
 - Guardado na própria turma, sem mudar a central: `t.prof`/`t.tel` = professor da turma ou regente; `t.pr = {vaga:{n,t}}` = Ed. Física e componentes; `t.env = {código:data}` = mensagem aberta. **Não desfazer:** `t.pr` só de 2027 em diante (a leitura da noite refaz as turmas de 2026).
