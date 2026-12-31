@@ -2,6 +2,14 @@
 
 Toda conversa anota aqui ao terminar. Regras em `CLAUDE.md`.
 
+## 31/12/2026 19:50 · 2.89 · Lista para arquivo e calendário impresso com uma cor por mês
+- Arquivo novo `arquivo.js`: Documentos → **Lista para arquivo**. Relação do ano (todos, só os que saíram ou só os que têm caixa) com nascimento, situação final, caixa e pasta, numeração automática e etiqueta das caixas.
+- **Decisão do Robson (31/12):** o brasão da escola sai SÓ nesta lista e nas etiquetas, ao lado do de Viseu e na mesma altura. Os outros documentos continuam só com o de Viseu. **Não desfazer.**
+- Tudo fica nos registros da escola (`edoc_brasao_<escola>` e `edoc_arq_<turma>`), pela ação "fichas". O Apps Script não mudou.
+- **Calendário impresso**, a pedido do Robson: cada mês com a sua cor e **sempre uma folha só**. Com muitas datas, a letra delas diminui até caber (`cabe()`).
+- Documentos no celular: a tela passava da largura; corrigido.
+- **Apps Script do calendário (2.53) continua PENDENTE**: `Calendario.gs`, `Codigo.gs`, `DiarioEI.gs`, `Diario69.gs`.
+
 ## 31/12/2026 17:25 · 2.88 · Calendário escolar da rede, com as datas próprias da escola
 - Arquivo novo `calendario.js`: aba **Calendário** para todos os perfis. O administrador altera em rascunho (guardado só no aparelho dele) e toca em **Publicar para a rede**; os outros só consultam e imprimem (A4, com segunda folha se um mês tiver datas demais).
 - **Decisão do Robson (31/12):** a escola pode acrescentar datas, só para o planejamento dela. Ficam no registro da escola (`edoc_cal_…`) e NÃO mudam a rede, os diários nem a contagem oficial. **Não desfazer.**
