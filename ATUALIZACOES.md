@@ -2,6 +2,13 @@
 
 Toda conversa anota aqui ao terminar. Regras em `CLAUDE.md`.
 
+## 31/12/2026 20:50 · 2.91 · Grade de horários
+- Arquivo novo `horarios.js`: aba **Horários**, só para a escola e o administrador. A escola toca no componente e depois nos quadrinhos; define o próprio horário das aulas (por turno ou por turma); imprime por turma, por professor ou da escola toda.
+- O professor vem do que já está na turma (`professores.js`). Trocar na grade NÃO muda os diários nem os códigos.
+- Choque de professor é comparado pela hora do relógio. Só avisa, não impede. **Combinado com o Robson:** sem geração automática da grade.
+- Fica nos registros da escola (`edoc_horc_<escola>_<ano>` e `edoc_hor_<turma>`), pela ação "fichas". O Apps Script não mudou.
+- Corrigido: a tela Início podia se redesenhar sem escola aberta, quando o Censo saía de uma escola.
+
 ## 31/12/2026 20:15 · 2.90 · Lista para arquivo retirada
 - **Decisão do Robson (31/12):** a Lista para arquivo (2.89) saiu do sistema. O `arquivo.js` foi removido. **Não recolocar** sem ele pedir. Registros `edoc_brasao_…` e `edoc_arq_…`, se alguma escola chegou a criar, não são usados.
 - O calendário impresso com uma cor por mês continua.
