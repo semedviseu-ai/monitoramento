@@ -2,6 +2,11 @@
 
 Toda conversa anota aqui ao terminar. Regras em `CLAUDE.md`.
 
+## 31/12/2026 20:15 · 2.90 · Lista para arquivo retirada
+- **Decisão do Robson (31/12):** a Lista para arquivo (2.89) saiu do sistema. O `arquivo.js` foi removido. **Não recolocar** sem ele pedir. Registros `edoc_brasao_…` e `edoc_arq_…`, se alguma escola chegou a criar, não são usados.
+- O calendário impresso com uma cor por mês continua.
+- Apps Script do calendário (2.53) reimplantado em 31/12 à noite, conforme o Robson.
+
 ## 31/12/2026 19:50 · 2.89 · Lista para arquivo e calendário impresso com uma cor por mês
 - Arquivo novo `arquivo.js`: Documentos → **Lista para arquivo**. Relação do ano (todos, só os que saíram ou só os que têm caixa) com nascimento, situação final, caixa e pasta, numeração automática e etiqueta das caixas.
 - **Decisão do Robson (31/12):** o brasão da escola sai SÓ nesta lista e nas etiquetas, ao lado do de Viseu e na mesma altura. Os outros documentos continuam só com o de Viseu. **Não desfazer.**
