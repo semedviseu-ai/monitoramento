@@ -2,6 +2,13 @@
 
 Toda conversa anota aqui ao terminar. Regras em `CLAUDE.md`.
 
+## 31/12/2026 00:26 · 2.86 · Setor de Censo consulta a escola e só altera com o código dela
+- Arquivo novo `censoescola.js`. No Censo da rede, clicar no nome da escola abre **Prestação de contas**: matrícula inicial e final (por turma e nominal), estatística inicial e final e mapas de resultado, mais Lançamentos e Resultados, tudo só consulta.
+- **Decisão do Robson (31/12):** o Censo só altera com a anuência da escola. O acesso principal da escola gera um código de 6 números (menu do nome ou Matrícula → **Liberar para o Censo**), que vale até 23:59 do dia. Cada alteração fica com o nome da pessoa e "Setor de Censo". **Não desfazer:** sem código, a central não grava nada do perfil `censo`; a equipe da secretaria não gera código.
+- Ao terminar, a cópia da escola sai do computador do Censo.
+- Não foi feita lista de "casos a resolver": o Robson não quis.
+- **Apps Script:** `Codigo.gs` 2.52 e o arquivo novo `Liberacao.gs`, implantados em 31/12, conforme o Robson.
+
 ## 30/12/2026 23:50 · 2.85 · Painel da Rede: todo quadro abre embaixo das abas
 - Busca ativa e Contatos abriam em cima dos números, porque os quadros eram criados antes da barra de abas. `prepara()`, em `painel.js`, põe todos embaixo dela. **Não desfazer.**
 - Quadro que ainda tem seta (Contatos) já vem aberto ao clicar na aba. O Apps Script não mudou.
