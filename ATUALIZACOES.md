@@ -2,6 +2,9 @@
 
 Toda conversa anota aqui ao terminar. Regras em `CLAUDE.md`.
 
+## 30/12/2026 23:10 · Registro: Apps Script implantado
+- `Codigo.gs` 2.50, `Diario69.gs` e `Contatos.gs` 2.51 implantados em 30/12 à noite, conforme o Robson. Os avisos de PENDENTE da 2.79, 2.81 e 2.82, abaixo, estão resolvidos. O `Codigo.gs` colado foi conferido; o `Contatos.gs` ainda não. O site não mudou (2.82).
+
 ## 30/12/2026 · 2.82 · contatos do encontro
 - Arquivo novo `contatos.js`. Painel da Rede → Contatos das escolas → **Importar do encontro**: lê o arquivo do sistema de Formações (sem CPF), acha a escola pelo nome, mostra o que muda e grava depois da confirmação. Coordenação e secretaria são somadas pelo nome; direção e vice são trocadas.
 - Direção e coordenação ganhou e-mail, vice-direção e secretaria (coluna `outros` da aba ESCOLAS_DADOS).
