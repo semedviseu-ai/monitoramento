@@ -12,9 +12,9 @@ K.DOCS.push(['bol45','Boletim escolar','landscape','45'],['fi45','Ficha individu
 M.hi45=function(x){return M.historico(x)};
 K.DICA.hi45='Os anos concluídos no sistema entram sozinhos. Os que o estudante fez fora você escreve na folha.';
 V.hi45=function(x){if(/^APROVADO/.test(x.c.situ||''))return [];var s=resF(x.a);return [{t:s?'Resultado de '+x.ano+': '+s+'. O '+x.n+'º ano não entra no histórico como concluído.':'O ano de '+x.ano+' ainda não tem resultado final: o '+x.n+'º ano sai em branco.'}]};
-function nt(v){return v==null||v===''?'':f1(+v)}
-/* 4,96 não vira "5,0" ao lado de REPROVADO */
-function md(v){return v==null?'':v<NOTA_MIN&&f1(v)===f1(NOTA_MIN)?v.toFixed(2).replace('.',','):f1(v)}
+function nt(v){return v==null||v===''?'':f3(+v)}
+/* 2.94: a média sai como é, sem arredondar: 4,96 não vira "5,0" */
+function md(v){return v==null?'':f3(v)}
 function ok4(a,i){return ['b1','b2','b3','b4'].every(function(k){return a.n[k][i]!=null})}
 /* tudo o que o documento mostra de um componente, no ano em que o estudante tem as notas no sistema */
 function comp(a,c,i){var m=c.med[i]||{},q=ok4(a,i),mostra=c.fech||q;return {n:NN.map(function(k){return nt(a.n[k][i])}),tot:q?nt(m.p1+m.p2):'',m:mostra?md(m.m):'',v:mostra?m.m:null}}

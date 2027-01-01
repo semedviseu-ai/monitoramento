@@ -45,7 +45,7 @@ function auto(x,k){var a=x.a,f=x.f,t=x.t,m,r;if(AUTO[k])return AUTO[k](x);
   if((m=k.match(/^hp_([1-3])$/))){r=doAno(x,+m[1]);return r?(!finalizado(r.s)?'':/^REPROV/.test(r.s)?'RETIDO(A)':'PROGRESSÃO'):modoCi(x,+m[1])==='P'?'PROGRESSÃO':''}
   if(/^s[ic][1-3]$/.test(k))return outroAno(x,k);
   if(k==='hobs')return obsCiclo(x);
-  if((m=k.match(/^hc_([A-Z]{2})_(\d)$/))){r=doAno(x,+m[2]);return !foraH(r,m[2])&&r.md&&+m[2]>3&&r.md[m[1]]!=null?f1(r.md[m[1]]):''}
+  if((m=k.match(/^hc_([A-Z]{2})_(\d)$/))){r=doAno(x,+m[2]);return !foraH(r,m[2])&&r.md&&+m[2]>3&&r.md[m[1]]!=null?f3(+r.md[m[1]]):''}
   return ''}
 /* 1º ao 3º ano no histórico: 'P' = progressão (sem nota), 'N' = notas (estudante que veio de rede que dá nota) */
 function modoCi(x,n){var d=(x.f.dc||{})['hm_'+n];if(d)return d;var r=doAno(x,n);return r&&finalizado(r.s)?'P':'N'}

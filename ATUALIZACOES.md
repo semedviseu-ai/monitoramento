@@ -2,6 +2,13 @@
 
 Toda conversa anota aqui ao terminar. Regras em `CLAUDE.md`.
 
+## 01/01/2027 01:40 · 2.94 · Ninguém apaga o lançamento de ninguém, e média sem arredondar
+- **Duas pessoas no mesmo estudante** (ou a escola e um diário): o sistema junta campo por campo (`juntaCampos`, `juntaRegistro`, `BASE`, `S.sync.base`). No mesmo campo, fica o mais recente, com aviso. Cada envio leva `bu`, a versão em que o aparelho trabalhou. **Não desfazer.** Só fica completo com a central 2.55 (Codigo.gs, Seguranca.gs e a ação "fichas"); com a central antiga continua funcionando como antes.
+- **Nota digitada durante o envio** não se perde mais: só é marcado como enviado o que saiu (`foi`). **Não desfazer.**
+- **Decisão do Robson (31/12):** nota e média não são arredondadas em lugar nenhum. 5,0 ou mais não reprova; 4,95 continua 4,95 e reprova. Use `f3`/`r3` para nota e média; `f1`/`r1` só para porcentagem e média de grupo. Vale também nos diários 4º/5º 1.14.0, 6º ao 9º 1.11.0, EJA 1ª/2ª 1.8.0 e EJA 3ª/4ª 1.7.0. **Não desfazer.**
+- Média exata 5,0 não reprova mais por causa da conta do computador (4,999999999999999).
+- Semestre com nota zero conta como zero, de 2027 em diante (`zeroVale`). Antes era ignorado e o estudante saía aprovado.
+
 ## 31/12/2026 21:20 · 2.93 · Modo treinamento para os encontros com os gestores
 - Arquivo novo `treino.js`: o endereço `/monitoramento/?treino` (QR do último slide da apresentação) abre uma escola de exemplo em cada aparelho, sem senha, com nomes inventados e três tarefas guiadas.
 - **Nada vai para a central** nesse modo (`chamar` e `podeChamar` ficam bloqueados). **Não desfazer.** A entrada normal não mudou.
