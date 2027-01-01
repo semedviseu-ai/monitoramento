@@ -2,6 +2,11 @@
 
 Toda conversa anota aqui ao terminar. Regras em `CLAUDE.md`.
 
+## 31/12/2026 21:20 · 2.93 · Modo treinamento para os encontros com os gestores
+- Arquivo novo `treino.js`: o endereço `/monitoramento/?treino` (QR do último slide da apresentação) abre uma escola de exemplo em cada aparelho, sem senha, com nomes inventados e três tarefas guiadas.
+- **Nada vai para a central** nesse modo (`chamar` e `podeChamar` ficam bloqueados). **Não desfazer.** A entrada normal não mudou.
+- O Apps Script não mudou.
+
 ## 31/12/2026 21:00 · 2.92 · Manual com Calendário e Horários
 - Só texto: o Manual ganhou as partes **Calendário escolar** e **Horários das turmas**. A apresentação aos gestores também recebeu um slide de cada.
 
