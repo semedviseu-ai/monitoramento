@@ -2,6 +2,11 @@
 
 Toda conversa anota aqui ao terminar. Regras em `CLAUDE.md`.
 
+## 01/01/2027 · 2.95 · Diagnósticos sem apagar o que o outro lançou, e Censo igual na escola e na rede
+- **Diagnóstico do 4º e 5º (1.1.0) e do Ciclo (1.7.0, outro repositório):** dois aparelhos no mesmo estudante (um Português, outro Matemática) são juntados resposta por resposta. Cada envio leva `b` (a resposta como veio da central; no Ciclo também `bq`). Na mesma resposta, fica a mais recente. **Não desfazer.** Só fica completo com `Diagnostico45.gs` e `DiagnosticoCiclo.gs` novos.
+- **4º e 5º:** a média da turma em cada componente conta só quem foi avaliado nele. Antes, com Português lançado e Matemática não, a tela mostrava Matemática 0%. Transferidos, desistentes e falecidos saem também do painel.
+- **Educação Especial na rede:** "Outro transtorno" (TDAH, dislexia, TOD) sozinho não conta no Censo nem no limite de estudantes com laudo, como já era na tela da escola (`eeNoCenso`; central `Censo.gs`, `eePublicoCenso_`).
+
 ## 01/01/2027 01:40 · 2.94 · Ninguém apaga o lançamento de ninguém, e média sem arredondar
 - **Duas pessoas no mesmo estudante** (ou a escola e um diário): o sistema junta campo por campo (`juntaCampos`, `juntaRegistro`, `BASE`, `S.sync.base`). No mesmo campo, fica o mais recente, com aviso. Cada envio leva `bu`, a versão em que o aparelho trabalhou. **Não desfazer.** Só fica completo com a central 2.55 (Codigo.gs, Seguranca.gs e a ação "fichas"); com a central antiga continua funcionando como antes.
 - **Nota digitada durante o envio** não se perde mais: só é marcado como enviado o que saiu (`foi`). **Não desfazer.**
