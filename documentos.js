@@ -195,8 +195,12 @@ sec.addEventListener('focusout',function(ev){var e=ev.target;if(!e.classList||!e
 /* a orientação é decidida a cada impressão, pelo que está na folha: em pé só para documentos em pé; todo o resto do app é paisagem */
 var stp=document.createElement('style');document.body.appendChild(stp);
 window.addEventListener('beforeprint',function(){stp.textContent='@page{size:A4 '+(document.querySelector('#print>.fd.portrait')?'portrait':'landscape')+';margin:0}'});
+/* 2.96: nome ou endereço comprido saía cortado no papel. A letra diminui só no campo que não cabe (até 60%) */
+window.ajustaFolha=function(){var p=$('#print'),o=p.style.cssText;p.style.cssText=o+';display:block!important;position:absolute;left:-99999px;top:0;visibility:hidden';
+  var l=[].filter.call(p.querySelectorAll('.dc.f'),function(e){return e.clientWidth>0&&e.scrollWidth>e.clientWidth+1}).map(function(e){return [e,parseFloat(getComputedStyle(e).fontSize),e.clientWidth/e.scrollWidth]});
+  l.forEach(function(x){x[0].style.fontSize=(x[1]*Math.max(.6,x[2]*.97)).toFixed(2)+'px'});p.style.cssText=o};
 function imprimir(l){var tv=l.filter(trava);if(tv.length){l=l.filter(function(a){return tv.indexOf(a)<0});toast(tv.length+' não impresso(s), porque a situação não permite este documento: '+tv.slice(0,3).map(function(a){return a.nome}).join(', ')+(tv.length>3?'…':''),7000)}if(!l.length)return;
-  $('#print').innerHTML=IMP[DD.doc]?IMP[DD.doc](l.map(cx)):l.map(function(a){var x=cx(a);return M[DD.doc](x)+(DD.doc==='historico'&&$('#dc-sin').checked?M.sintese(x):'')}).join('');$('#print').querySelectorAll('[contenteditable]').forEach(function(e){e.removeAttribute('contenteditable')});
+  $('#print').innerHTML=IMP[DD.doc]?IMP[DD.doc](l.map(cx)):l.map(function(a){var x=cx(a);return M[DD.doc](x)+(DD.doc==='historico'&&$('#dc-sin').checked?M.sintese(x):'')}).join('');$('#print').querySelectorAll('[contenteditable]').forEach(function(e){e.removeAttribute('contenteditable')});ajustaFolha();
   setTimeout(function(){window.print()},200)}
 $('#dc-p1').onclick=function(){var a=alvo();if(a)imprimir([a])};$('#dc-pn').onclick=function(){if(tipo()==='turma'){imprimir(turmasCi().map(function(t){return alunosDa(t.id)[0]}));return}imprimir(lista().filter(function(a){return DD.marc[a.id]}))};
 

@@ -2,6 +2,13 @@
 
 Toda conversa anota aqui ao terminar. Regras em `CLAUDE.md`.
 
+## 01/01/2027 · 2.96 · Importações que falhavam e nomes cortados na impressão
+- **Turmas › Importar:** lista em aba com o nome padrão do Excel ("Planilha1", "Sheet1") e todo arquivo CSV davam "Nenhum estudante encontrado". Agora entram, se tiverem a coluna NOME e o arquivo não tiver aba de turma.
+- **CSV salvo pelo Excel do Windows** (windows-1252): acentos viravam "�" na Matrícula. `csvTexto` lê os dois formatos.
+- **CPF com zero na frente:** o Excel corta o zero; `cpfZero` completa só quando os dígitos verificadores batem.
+- **Impressão:** nome, filiação ou endereço comprido saía cortado. `ajustaFolha` diminui a letra só desse campo; a declaração da Educação Infantil quebra a linha.
+- **Central (`Codigo.gs`, `Censo.gs`, `Rede.gs`):** estudantes em "A definir" e "Saída / concluintes" não contam mais nos painéis do Looker, no Censo, nos limites de turma, na baixa frequência da rede nem na base do Alfabetiza, como já era na tela da escola.
+
 ## 01/01/2027 · 2.95 · Diagnósticos sem apagar o que o outro lançou, e Censo igual na escola e na rede
 - **Diagnóstico do 4º e 5º (1.1.0) e do Ciclo (1.7.0, outro repositório):** dois aparelhos no mesmo estudante (um Português, outro Matemática) são juntados resposta por resposta. Cada envio leva `b` (a resposta como veio da central; no Ciclo também `bq`). Na mesma resposta, fica a mais recente. **Não desfazer.** Só fica completo com `Diagnostico45.gs` e `DiagnosticoCiclo.gs` novos.
 - **4º e 5º:** a média da turma em cada componente conta só quem foi avaliado nele. Antes, com Português lançado e Matemática não, a tela mostrava Matemática 0%. Transferidos, desistentes e falecidos saem também do painel.
