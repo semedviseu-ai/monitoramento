@@ -2,6 +2,12 @@
 
 Toda conversa anota aqui ao terminar. Regras em `CLAUDE.md`.
 
+## 01/01/2027 · 2.98 · Migração das planilhas de 2026 com o sistema já em 2027
+- **Escolas e acessos › Migrar planilhas de 2026:** com o ano em 2027, as turmas lidas entravam como turmas de 2027. Agora entram sempre como 2026.
+- **"Substituir"** com o ano em 2027 apagaria também as turmas e os lançamentos de 2027 da escola. Agora a opção é recusada, com aviso.
+- **Diários (4º/5º 1.14.2, 6º ao 9º 1.11.2, EJA 1.8.2 e 1.7.2):** nome comprido não sai mais cortado na folha da recuperação.
+- **Central:** `Conferir2026.gs` (arquivo novo, opcional) lista estudantes sem número ou com nome repetido nas planilhas de 2026, que a leitura deixa de fora ou junta num só.
+
 ## 01/01/2027 · 2.97 · Ícone novo
 - Ícone novo da série "Ícones dos sistemas da SEMED", pedido do Robson. **Não desfazer.**
 - O `manifest` usa `?v=2` no endereço do ícone para o celular e o computador perceberem a troca. Se trocar o ícone de novo, suba esse número.
